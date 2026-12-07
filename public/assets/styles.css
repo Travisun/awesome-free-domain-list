@@ -72,7 +72,11 @@ body {
   transition: background-color 0.15s, color 0.15s;
 }
 
-.container { max-width: 100%; margin: 0 auto; padding: 0 1.25rem; }
+.container {
+  max-width: 90rem; /* 1440px — header/footer backgrounds stay full-bleed, content keeps sensible side margins */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
 @media (min-width: 768px) { .container { padding: 0 2rem; } }
 .muted { color: var(--muted-foreground); font-size: 0.85rem; }
 code {
