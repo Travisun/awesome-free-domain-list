@@ -44,14 +44,25 @@ function main() {
     process.exit(1);
   }
   const ws = wb.Sheets[wb.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+  // 表头不固定在第 1 行（设计规范从 B2 起排版），自动探测包含「域名后缀」的行
+  const aoa = XLSX.utils.sheet_to_json(ws, { defval: '', header: 1 });
+  const headerIdx = aoa.findIndex((r) => r.map((c) => String(c).trim()).includes('域名后缀'));
+  if (headerIdx === -1) {
+    console.error('✗ Excel 第一个工作表未找到表头（需包含「域名后缀」列）。');
+    process.exit(1);
+  }
+  const headers = aoa[headerIdx].map((c) => String(c).trim());
+  const rows = aoa
+    .slice(headerIdx + 1)
+    .filter((r) => r.some((c) => String(c).trim() !== ''))
+    .map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
 
   if (rows.length === 0) {
-    console.error('✗ Excel 第一个工作表没有任何数据行。');
+    console.error('✗ Excel 表头之后没有任何数据行。');
     process.exit(1);
   }
 
-  const headerKeys = Object.keys(rows[0]);
+  const headerKeys = headers;
   for (const col of REQUIRED) {
     if (!headerKeys.includes(col)) {
       console.error(`✗ Excel 缺少必需列：「${col}」。\n  当前列：${headerKeys.join(' | ')}`);
@@ -62,13 +73,17 @@ function main() {
   const domains = [];
   const errors = [];
   rows.forEach((r, i) => {
-    const line = `第 ${i + 2} 行（${clean(r['域名后缀']) || '空'}）`;
+    const etld = clean(r['域名后缀']);
+    const provider = clean(r['提供商名称']);
+    const excelRow = headerIdx + i + 2; // aoa 从表头下一行开始，Excel 行号从 1 计
+    // 尾注行 / 空行：既非合法后缀格式又无提供商，视为脚注跳过
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(etld) && !provider) return;
+    const line = `第 ${excelRow} 行（${etld || '空'}）`;
     for (const col of REQUIRED) {
       if (!clean(r[col])) errors.push(`${line} 缺少「${col}」`);
     }
-    const etld = clean(r['域名后缀']);
     if (domains.some((d) => d.etld === etld)) errors.push(`${line} 域名后缀「${etld}」重复`);
-    if (etld && !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(etld)) errors.push(`${line} 后缀格式异常：${etld}`);
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(etld)) errors.push(`${line} 后缀格式异常：${etld}`);
     const apply = nullableUrl(r['申请网址']);
     if (apply && !/^https?:\/\//i.test(apply)) errors.push(`${line} 申请网址不是 http(s) 链接`);
     domains.push({
