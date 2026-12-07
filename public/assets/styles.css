@@ -139,7 +139,7 @@ code {
 html:not(.dark) .icon-moon { display: none; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 3.5rem 0 2.5rem; }
+.hero { padding-block: 3.5rem 2.5rem; }
 .hero-kicker { margin: 0 0 1.1rem; font-size: 0.85rem; color: var(--muted-foreground); }
 .hero-kicker .badge { margin-bottom: 0.5rem; }
 .hero-kicker .kicker-text { display: block; }
@@ -199,7 +199,7 @@ html:not(.dark) .icon-moon { display: none; }
 .stat-label { font-size: 0.8rem; color: var(--muted-foreground); }
 
 /* ---------- Toolbar / filters ---------- */
-.data-section { padding: 1rem 0 3rem; }
+.data-section { padding-block: 1rem 3rem; }
 .toolbar {
   display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
   margin-bottom: 1rem;
@@ -316,7 +316,7 @@ html:not(.dark) .icon-moon { display: none; }
 .data-note { margin-top: 1rem; }
 
 /* ---------- FAQ ---------- */
-.faq-section { padding: 0 0 3.5rem; }
+.faq-section { padding-block: 0 3.5rem; }
 .faq-section h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
 .faq-section details {
   background: var(--card); border: 1px solid var(--border);
@@ -419,7 +419,7 @@ html:not(.dark) .icon-moon { display: none; }
 .lang-menu a.is-active::after { content: "✓"; margin-left: 0.4rem; color: var(--green); font-weight: 700; }
 @media (max-width: 640px) {
   .lang-dd { margin-left: 0; }
-  .lang-menu { position: fixed; left: 0.75rem; right: 0.75rem; top: 3.9rem; min-width: 0; }
+  .lang-menu { position: fixed; left: 1.25rem; right: 1.25rem; top: 3.9rem; min-width: 0; }
 }
 
 .gh-widget {
@@ -438,8 +438,8 @@ html:not(.dark) .icon-moon { display: none; }
 @media (max-width: 380px) { .gh-widget { display: none; } }
 
 /* ---------- Compact hero / article / guide ---------- */
-.hero-compact { padding: 2.5rem 0 1.5rem; }
-.article-section { padding: 1rem 0 3.5rem; }
+.hero-compact { padding-block: 2.5rem 1.5rem; }
+.article-section { padding-block: 1rem 3.5rem; }
 .article-section .guide-section { max-width: 46rem; margin-bottom: 1.5rem; }
 .article-section .guide-section h2 {
   font-size: 1.1rem; letter-spacing: -0.02em; margin: 0 0 0.5rem;
@@ -462,7 +462,7 @@ html:not(.dark) .icon-moon { display: none; }
   color: var(--green); font-weight: 700;
 }
 .guide-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
-.guide-cta-section { padding: 0.5rem 0 2rem; }
+.guide-cta-section { padding-block: 0.5rem 2rem; }
 .guide-cta {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   flex-wrap: wrap;
