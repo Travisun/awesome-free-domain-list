@@ -140,7 +140,9 @@ html:not(.dark) .icon-moon { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 3.5rem 0 2.5rem; }
-.hero-kicker { margin: 0 0 1rem; font-size: 0.85rem; color: var(--muted-foreground); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.hero-kicker { margin: 0 0 1.1rem; font-size: 0.85rem; color: var(--muted-foreground); }
+.hero-kicker .badge { margin-bottom: 0.5rem; }
+.hero-kicker .kicker-text { display: block; }
 .hero h1 {
   margin: 0 0 1rem;
   font-size: clamp(1.9rem, 4.5vw, 3rem);
@@ -177,8 +179,10 @@ html:not(.dark) .icon-moon { display: none; }
   transition: background 0.15s, border-color 0.15s;
 }
 .btn:hover { background: var(--hover); }
-.btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
-.btn-primary:hover { background: var(--primary); opacity: 0.9; }
+.btn-primary {
+  background: var(--orange); color: #1c1a18; border-color: transparent; font-weight: 600;
+}
+.btn-primary:hover { background: #e08a00; color: #1c1a18; }
 
 .stats {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;
@@ -210,7 +214,7 @@ html:not(.dark) .icon-moon { display: none; }
 }
 .chip:hover { background: var(--hover); color: var(--foreground); }
 .chip.is-active {
-  background: var(--primary); color: var(--primary-foreground); border-color: transparent;
+  background: var(--orange); color: #1c1a18; border-color: transparent; font-weight: 600;
 }
 
 /* ---------- Table ---------- */
@@ -278,7 +282,10 @@ html:not(.dark) .icon-moon { display: none; }
   transition: background 0.15s;
 }
 .link-btn:hover { background: var(--hover); }
-.link-btn.is-apply { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--ring); }
+.link-btn.is-apply {
+  background: var(--amber-soft); color: #b45309; border-color: rgba(249, 156, 0, 0.45); font-weight: 600;
+}
+.dark .link-btn.is-apply { color: var(--orange); }
 .link-none {
   display: inline-flex; align-items: center;
   height: 1.6rem; padding: 0 0.55rem;
@@ -292,15 +299,39 @@ html:not(.dark) .icon-moon { display: none; }
 .faq-section h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
 .faq-section details {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow-card);
-  padding: 0.9rem 1.1rem; margin-bottom: 0.6rem;
+  border-radius: 12px; box-shadow: var(--shadow-card);
+  margin-bottom: 0.7rem; overflow: hidden;
+  transition: border-color 0.2s;
 }
+.faq-section details:hover { border-color: var(--ring); }
+.faq-section details[open] { border-color: var(--ring); }
 .faq-section summary {
-  cursor: pointer; font-weight: 600; font-size: 0.925rem;
-  list-style-position: outside;
+  cursor: pointer; font-weight: 600; font-size: 0.95rem;
+  list-style: none; outline: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  transition: background 0.15s;
 }
-.faq-section details p { margin: 0.6rem 0 0.2rem; color: var(--muted-foreground); max-width: 46rem; }
-.faq-section details p code { color: var(--foreground); }
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section summary:hover { background: var(--hover); }
+.faq-section summary .chev {
+  flex: none; color: var(--muted-foreground);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-item.open summary .chev, .faq-item[open] summary .chev { transform: rotate(180deg); }
+.faq-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-item.open .faq-body, .faq-item[open] .faq-body { grid-template-rows: 1fr; }
+.faq-body-inner { overflow: hidden; }
+.faq-body-inner p {
+  margin: 0; padding: 0.95rem 1.25rem 1.2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground); max-width: 52rem;
+  font-size: 0.9rem;
+}
+.faq-body-inner p code { color: var(--foreground); }
 
 /* ---------- Footer ---------- */
 .site-footer {

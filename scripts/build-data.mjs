@@ -372,9 +372,10 @@ function renderPages(data) {
     STAT_NS: String(data.meta.nsSupported),
     STAT_DATE: escHtml(data.meta.lastVerified),
   };
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
   const faqHtml = (langObj) =>
     langObj.faq
-      .map((f) => `      <details>\n        <summary>${escHtml(f.q)}</summary>\n        <p>${escHtml(f.a)}</p>\n      </details>`)
+      .map((f, i) => `      <details class="faq-item"${i === 0 ? ' open' : ''}>\n        <summary aria-expanded="${i === 0 ? 'true' : 'false'}">${escHtml(f.q)}${CHEV}</summary>\n        <div class="faq-body"><div class="faq-body-inner"><p>${escHtml(f.a)}</p></div></div>\n      </details>`)
       .join('\n');
 
   for (const lang of LANGS) {

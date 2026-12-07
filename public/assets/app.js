@@ -170,6 +170,27 @@
     });
   }
 
+  // ---------- FAQ accordion (smooth expand/collapse) ----------
+  document.querySelectorAll('.faq-item').forEach(function (d) {
+    var sum = d.querySelector('summary');
+    if (!sum) return;
+    sum.setAttribute('aria-expanded', d.hasAttribute('open') ? 'true' : 'false');
+    sum.addEventListener('click', function (e) {
+      e.preventDefault(); // native toggle would skip the animation
+      if (d.hasAttribute('open')) {
+        d.classList.remove('open');
+        sum.setAttribute('aria-expanded', 'false');
+        window.setTimeout(function () { d.removeAttribute('open'); }, 300);
+      } else {
+        d.setAttribute('open', '');
+        sum.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { d.classList.add('open'); });
+        });
+      }
+    });
+  });
+
   // ---------- Init ----------
   // The table is already server-rendered; JS data loading only powers
   // search/filter. On failure we KEEP the built-in snapshot and show a notice.
