@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-data.mjs",
-    "dev": "npm run build && python3 -m http.server 8080 -d dist"
+    "dev": "npm run build && python3 -m http.server 8080 -d dist",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name awesome-free-domain-list --branch main --commit-dirty=true"
   },
   "repository": {
     "type": "git",

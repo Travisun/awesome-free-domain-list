@@ -13,8 +13,9 @@
 
 ## 在线站点
 
-- **站点**：<https://awesomefreedomainlist.bg5.net>
-- **JSON 数据**（构建产物，可直接调用）：<https://awesomefreedomainlist.bg5.net/data/free-domains.json>
+- **站点**：<https://awesomefreedomainlist.bg5.net>（自定义域名，DNS 生效后可达）
+- **直连地址**：<https://awesome-free-domain-list.pages.dev>
+- **JSON 数据**（构建产物，可直接调用）：<https://awesome-free-domain-list.pages.dev/data/free-domains.json>
 - **Excel 数据**（仓库内，唯一数据源）：[`data/free-domains.xlsx`](data/free-domains.xlsx)
 
 ## 收录维度
@@ -65,11 +66,21 @@ npm run dev       # 本地预览 http://localhost:8080
 
 ### 部署（Cloudflare Pages）
 
-- **构建命令**：`npm run build`
-- **构建输出目录**：`dist`
+- **生产地址**：<https://awesome-free-domain-list.pages.dev>
 - **自定义域名**：`awesomefreedomainlist.bg5.net`
+- **项目**：`awesome-free-domain-list`（Direct Upload 模式）
 
-推送任意分支后 Cloudflare Pages 自动构建部署。
+```bash
+npm run deploy   # = npm run build（Excel → 校验 → dist）+ wrangler pages deploy
+```
+
+**自定义域名解析**（bg5.net 托管在自建 NS `a/b.ns.fs5.net`，需在其 DNS 面板添加）：
+
+```
+awesomefreedomainlist.bg5.net.  IN  CNAME  awesome-free-domain-list.pages.dev.
+```
+
+记录生效后 Cloudflare 会自动完成域名验证并签发证书（Pages 侧域名已添加，状态可在 Dashboard → Pages → awesome-free-domain-list → Custom domains 查看）。
 
 ## 贡献
 
@@ -77,7 +88,8 @@ npm run dev       # 本地预览 http://localhost:8080
 
 1. 后缀确实在 [PSL](https://publicsuffix.org/list/public_suffix_list.dat) 中（给出所在行）；
 2. 每个字段给出官方来源链接；
-3. 直接修改 `data/free-domains.xlsx`，保持列结构不变。
+3. 编辑 `scripts/gen-xlsx.py` 中的数据后重新生成 `data/free-domains.xlsx`（保持列结构不变），
+   或直接修改 Excel 并确保通过 `npm run build` 的字段校验。
 
 ## 免责声明
 
