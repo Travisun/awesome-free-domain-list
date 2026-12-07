@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Free Domain List — PSL 免费域名目录</title>
+  <meta name="description" content="逐项人工核验的 Public Suffix List（PSL）免费域名目录：申请条件、续期政策、NS 授权、Whois / RDAP 端点、注册与隐私协议，一目了然。" />
+  <meta property="og:title" content="Awesome Free Domain List" />
+  <meta property="og:description" content="逐项人工核验的 PSL 免费域名目录：申请条件、续期、NS 授权、Whois / RDAP。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://awesomefreedomainlist.bg5.net/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script>
+    // 首屏防闪烁：先于 CSS 应用主题
+    (function () {
+      var t = localStorage.getItem('afdl-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#data">跳到数据表</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3a14.4 14.4 0 0 1 0 18M12 3a14.4 14.4 0 0 0 0 18"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Awesome&nbsp;Free&nbsp;Domain&nbsp;List</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#data">数据</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深色模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker"><span class="badge badge-orange">PSL Verified</span> 全部后缀经人工逐项核验</p>
+        <h1>免费域名，<br />逐项核验，一目了然。</h1>
+        <p class="hero-sub">
+          收录 <strong>Public Suffix List（PSL）</strong>中真正可以注册的免费域名后缀——
+          申请条件、续期政策、NS 授权、Whois / RDAP 端点、注册与隐私协议，全部核对过原始来源。
+        </p>
+        <div class="hero-actions">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="search" class="search-input" type="search" placeholder="搜索后缀、提供商或条件，如 eu.org / NS…" autocomplete="off" />
+          </div>
+          <a class="btn btn-primary" href="#data">浏览数据</a>
+        </div>
+        <div id="stats" class="stats">
+          <div class="stat"><span class="stat-num" id="stat-count">–</span><span class="stat-label">个后缀已核验</span></div>
+          <div class="stat"><span class="stat-num" id="stat-providers">–</span><span class="stat-label">家提供商</span></div>
+          <div class="stat"><span class="stat-num" id="stat-ns">–</span><span class="stat-label">个支持 NS 授权</span></div>
+          <div class="stat"><span class="stat-num" id="stat-date">–</span><span class="stat-label">最近核验日期</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="container data-section">
+      <div class="toolbar">
+        <div id="filters" class="chips" role="group" aria-label="筛选">
+          <button class="chip is-active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="ns" type="button">可 NS 授权</button>
+          <button class="chip" data-filter="nonprofit" type="button">公益 / 社区</button>
+          <button class="chip" data-filter="dyndns" type="button">动态 DNS</button>
+          <button class="chip" data-filter="warn" type="button">状态异常</button>
+        </div>
+        <span id="result-count" class="muted" aria-live="polite"></span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>域名后缀</th>
+              <th>提供商</th>
+              <th>PSL</th>
+              <th>NS 授权</th>
+              <th>申请条件与续期</th>
+              <th>状态</th>
+              <th>相关链接</th>
+              <th>登记日期</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr>
+              <td colspan="8" class="loading">正在加载数据…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted data-note">
+        数据源：<code>data/free-domains.xlsx</code>（GitHub 仓库内），构建时自动转换为
+        <a href="/data/free-domains.json">JSON</a> 供本站调用。完整字段（含 Whois / RDAP / 注册协议 / 隐私协议原始链接）以 Excel 为准。
+      </p>
+    </section>
+
+    <section id="faq" class="container faq-section">
+      <h2>常见问题</h2>
+      <details>
+        <summary>什么是 Public Suffix List（PSL）？</summary>
+        <p>PSL 是 Mozilla 维护的公共后缀列表。列在其中的后缀（如 <code>eu.org</code>、<code>dpdns.org</code>）会被浏览器和软件视为「独立注册单位」：各子域名之间的 Cookie 相互隔离，证书签发（Let's Encrypt 等）、安全边界也与注册域名一致。一个后缀在 PSL 中，通常意味着它被当作真正的顶级注册域对待，而不是私人子域名。</p>
+      </details>
+      <details>
+        <summary>「支持 NS 授权」意味着什么？</summary>
+        <p>指你可以把分配到的子域名以 NS 记录的方式完全委托给自己的 nameserver（例如 Cloudflare、自建 Bind）。此时 DNS 控制权完全在你手里，等同于管理一个独立域名。不支持 NS 授权的服务只能在提供商的 DNS 面板里添加 A / AAAA / CNAME / TXT 等记录。</p>
+      </details>
+      <details>
+        <summary>这些域名真的永久免费吗？</summary>
+        <p>本表只收录当前可免费申请的后缀，但「免费」的边界各不相同：有的永久免费且无需续期（如 eu.org），有的要求保持解析或活跃使用、长期闲置会被回收（多数动态 DNS 服务），个别曾免费的后缀因注册局原因停发（表中会明确标注状态）。申请前请务必阅读各提供商条款。</p>
+      </details>
+      <details>
+        <summary>数据如何核验与更新？</summary>
+        <p>每条记录都对照两类原始来源核验：① PSL 官方文件（publicsuffix.org）确认收录；② 提供商官网 / 官方文档确认申请条件、协议与入口，Whois / RDAP 端点均经实际请求测试。仓库中的 Excel 是唯一数据源，修改并推送后站点自动重新构建。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>项目</h3>
+        <a href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list/raw/main/data/free-domains.xlsx" target="_blank" rel="noopener">下载 Excel 数据</a>
+        <a href="/data/free-domains.json">JSON 数据</a>
+      </div>
+      <div>
+        <h3>参考</h3>
+        <a href="https://publicsuffix.org/" target="_blank" rel="noopener">Public Suffix List</a>
+        <a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener">Cloudflare Pages</a>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <a href="#faq">数据核验方法</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list#%E5%85%8D%E8%B4%A3%E5%A3%B0%E6%98%8E" target="_blank" rel="noopener">免责声明</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Awesome Free Domain List</span>
+      <span><a href="https://awesomefreedomainlist.bg5.net">awesomefreedomainlist.bg5.net</a> · 数据仅供研究参考，请遵守各提供商条款</span>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
