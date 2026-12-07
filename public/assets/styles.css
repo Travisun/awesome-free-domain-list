@@ -223,7 +223,7 @@ html:not(.dark) .icon-moon { display: none; }
   border-radius: var(--radius); box-shadow: var(--shadow-card);
   overflow-x: auto;
 }
-.data-table { width: 100%; border-collapse: collapse; min-width: 60rem; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 52rem; }
 .data-table thead th {
   position: sticky; top: 0;
   text-align: left; font-size: 0.75rem; font-weight: 600;
@@ -236,12 +236,34 @@ html:not(.dark) .icon-moon { display: none; }
 }
 .data-table tbody td {
   padding: 0.8rem 0.9rem; vertical-align: top;
-  border-bottom: 1px solid var(--border);
   font-size: 0.875rem;
+}
+/* two-row groups: compact summary row + full-width conditions row */
+.data-table tbody tr.domain-main td {
+  padding: 0.7rem 0.9rem 0.3rem;
+  border-bottom: 0;
+}
+.data-table tbody tr.domain-detail td {
+  padding: 0 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  line-height: 1.55;
 }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table tbody tr { transition: background 0.15s; }
-.data-table tbody tr:hover { background: var(--hover); }
+.data-table tbody tr.domain-main:hover td,
+.data-table tbody tr.domain-main:hover + tr.domain-detail td,
+.data-table tbody tr.domain-detail:hover td {
+  background: var(--hover);
+}
+.data-table tbody tr.domain-main td.etld-cell,
+.data-table tbody tr.domain-detail td { }
+.cond-label {
+  display: inline-block; margin-right: 0.6rem;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--orange);
+}
+.dark .cond-label { color: var(--orange); }
 .data-table td.loading, .data-table td.error {
   text-align: center; color: var(--muted-foreground); padding: 3rem 1rem;
 }
@@ -255,7 +277,6 @@ html:not(.dark) .icon-moon { display: none; }
 .etld:hover svg { opacity: 1; }
 .provider-cell { min-width: 8rem; }
 .provider-cat { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: var(--muted-foreground); }
-.conditions-cell { max-width: 26rem; min-width: 16rem; color: var(--foreground); white-space: pre-line; }
 
 /* ---------- Badges ---------- */
 .badge {

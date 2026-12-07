@@ -233,13 +233,14 @@ function renderRow(d, ui) {
       ? `<a class="link-btn ${cls || ''}" href="${escHtml(url)}" target="_blank" rel="noopener nofollow">${escHtml(label)} ↗</a>`
       : `<span class="link-none">${escHtml(label)}</span>`;
   const copyIcon = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+  // Each suffix renders as a two-row group: a compact summary row plus a
+  // full-width row dedicated to the (long) Conditions & Renewal text.
   return (
-    '<tr>' +
+    '<tr class="domain-main">' +
     `<td><span class="etld" title="${escHtml(`${ui.copyTip} ${d.etld}`)}" data-copy="${escHtml(d.etld)}">${escHtml(d.etld)}${copyIcon}</span></td>` +
     `<td class="provider-cell">${escHtml(d.provider)}${d.category ? `<span class="provider-cat">${escHtml(d.category)}</span>` : ''}</td>` +
     `<td>${pslBadge}</td>` +
     `<td>${nsBadge}</td>` +
-    `<td class="conditions-cell">${escHtml(d.conditions)}</td>` +
     `<td>${statusBadge}</td>` +
     '<td class="links-cell">' +
     link(ui.linkApply, d.applyUrl, 'is-apply') +
@@ -249,12 +250,15 @@ function renderRow(d, ui) {
     link(ui.linkPrivacy, d.privacyUrl) +
     '</td>' +
     `<td class="muted" style="white-space:nowrap">${escHtml(d.listed)}</td>` +
+    '</tr>' +
+    '<tr class="domain-detail">' +
+    `<td colspan="7"><span class="cond-label">${escHtml(ui.thConditions)}</span>${escHtml(d.conditions)}</td>` +
     '</tr>'
   );
 }
 
 const JS_I18N_KEYS = ['badgeNo', 'badgePsl', 'statusActive', 'linkApply', 'linkWhois', 'linkRdap', 'linkTerms',
-  'linkPrivacy', 'linkNone', 'resultsSuffix', 'noMatch', 'loading', 'loadError', 'loadErrorHint', 'copied', 'copyTip'];
+  'linkPrivacy', 'linkNone', 'resultsSuffix', 'noMatch', 'loading', 'loadError', 'loadErrorHint', 'copied', 'copyTip', 'thConditions'];
 
 const GLOBE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14.4 14.4 0 0 1 0 18M12 3a14.4 14.4 0 0 0 0 18"></path></svg>';
 const CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';

@@ -93,12 +93,11 @@
       : '<span class="badge badge-no">' + esc(T.badgeNo || 'No') + '</span>';
     var copyIcon = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
     return (
-      '<tr>' +
+      '<tr class="domain-main">' +
       '<td><span class="etld" title="' + esc((T.copyTip || '') + ' ' + d.etld) + '" data-copy="' + esc(d.etld) + '">' + esc(d.etld) + copyIcon + '</span></td>' +
       '<td class="provider-cell">' + esc(d.provider) + cat + '</td>' +
       '<td>' + pslBadge + '</td>' +
       '<td>' + nsBadge + '</td>' +
-      '<td class="conditions-cell">' + esc(d.conditions) + '</td>' +
       '<td>' + statusBadge + '</td>' +
       '<td class="links-cell">' +
       linkBtn(T.linkApply || 'Apply', d.applyUrl, 'is-apply') +
@@ -108,7 +107,8 @@
       linkBtn(T.linkPrivacy || 'Privacy', d.privacyUrl) +
       '</td>' +
       '<td class="muted" style="white-space:nowrap">' + esc(d.listed) + '</td>' +
-      '</tr>'
+      '</tr>' +
+      '<tr class="domain-detail"><td colspan="7"><span class="cond-label">' + esc(T.thConditions || 'Conditions & Renewal') + '</span>' + esc(d.conditions) + '</td></tr>'
     );
   }
 
@@ -119,7 +119,7 @@
     $('#result-count').textContent = list.length + ' ' + (T.resultsSuffix || 'results');
 
     if (!list.length) {
-      body.innerHTML = '<tr><td colspan="8" class="loading">' + esc(T.noMatch || 'No matching suffixes.') + '</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="loading">' + esc(T.noMatch || 'No matching suffixes.') + '</td></tr>';
       return;
     }
     body.innerHTML = list.map(rowHtml).join('');
