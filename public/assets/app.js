@@ -6,7 +6,7 @@
   'use strict';
 
   var T = window.I18N || {};
-  var state = { q: '', filter: 'all', domains: [], meta: null };
+  var state = { q: '', filter: 'all', domains: [], meta: null, loaded: false };
 
   var $ = function (sel) { return document.querySelector(sel); };
 
@@ -17,7 +17,8 @@
   });
 
   // ---------- GitHub stars ----------
-  (function () {
+  try {
+    (function () {
     var el = $('#gh-stars');
     if (!el || !window.REPO) return;
     var cached = localStorage.getItem('afdl-stars');
@@ -36,7 +37,8 @@
         show(n);
       })
       .catch(function () { if (cached) show(Number(cached)); else el.textContent = '★'; });
-  })();
+    })();
+  } catch (e) { /* star widget must never break the page */ }
 
   // ---------- Utilities ----------
   function esc(s) {
@@ -112,7 +114,7 @@
 
   function renderRows() {
     var body = $('#table-body');
-    if (!body) return;
+    if (!body || !state.loaded) return; // keep the server-rendered snapshot until data is live
     var list = state.domains.filter(match);
     $('#result-count').textContent = list.length + ' ' + (T.resultsSuffix || 'results');
 
@@ -157,22 +159,50 @@
     });
   }
 
-  // ---------- Init ----------
-  fetch('/data/free-domains.json')
-    .then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function (data) {
-      state.domains = data.domains || [];
-      state.meta = data.meta || {};
-      renderStats();
-      renderRows();
-    })
-    .catch(function (err) {
-      if (!tbody) return;
-      tbody.innerHTML =
-        '<tr><td colspan="8" class="error">' + esc(T.loadError || 'Data failed to load:') + ' ' + esc(err.message) +
-        '.<br>' + (T.loadErrorHint || '') + '</td></tr>';
+  // ---------- Language dropdown ----------
+  var dd = document.querySelector('[data-lang-dd]');
+  if (dd) {
+    document.addEventListener('click', function (e) {
+      if (!dd.contains(e.target)) dd.removeAttribute('open');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') dd.removeAttribute('open');
+    });
+  }
+
+  // ---------- Init ----------
+  // The table is already server-rendered; JS data loading only powers
+  // search/filter. On failure we KEEP the built-in snapshot and show a notice.
+  var tried = 0;
+  var sources = ['/data/free-domains.json', 'data/free-domains.json'];
+  function load() {
+    fetch(sources[tried])
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        state.domains = data.domains || [];
+        state.meta = data.meta || {};
+        state.loaded = true;
+        renderStats();
+        renderRows();
+      })
+      .catch(function (err) {
+        tried += 1;
+        if (tried < sources.length) return load();
+        // keep the server-rendered snapshot; surface a small notice
+        if (tbody) {
+          var rows = tbody.querySelectorAll('tr[data-baked]');
+          if (rows.length === 0 && !tbody.querySelector('td')) return;
+        }
+        var note = document.createElement('div');
+        note.className = 'fetch-warn muted';
+        note.textContent = (T.loadError || 'Data failed to load:') + ' ' + err.message +
+          ' — showing the built-in snapshot; search and filters need the JSON file.';
+        var section = $('#data');
+        if (section) section.insertBefore(note, section.querySelector('.toolbar'));
+      });
+  }
+  load();
 })();

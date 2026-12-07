@@ -35,6 +35,8 @@ const LANGS = [
   { code: 'it', base: '/it', label: 'IT' },
 ];
 const LANG_NAMES = { en: 'English', zh: '简体中文', ru: 'Русский', ja: '日本語', ko: '한국어', it: 'Italiano' };
+const LANG_FLAGS = { en: '🇬🇧', zh: '🇨🇳', ru: '🇷🇺', ja: '🇯🇵', ko: '🇰🇷', it: '🇮🇹' };
+const LANG_EN = { en: '', zh: 'Chinese', ru: 'Russian', ja: 'Japanese', ko: 'Korean', it: 'Italian' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const csvPath = path.join(root, 'data', 'free-domains.csv');
@@ -254,13 +256,20 @@ function renderRow(d, ui) {
 const JS_I18N_KEYS = ['badgeNo', 'badgePsl', 'statusActive', 'linkApply', 'linkWhois', 'linkRdap', 'linkTerms',
   'linkPrivacy', 'linkNone', 'resultsSuffix', 'noMatch', 'loading', 'loadError', 'loadErrorHint', 'copied', 'copyTip'];
 
+const GLOBE_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14.4 14.4 0 0 1 0 18M12 3a14.4 14.4 0 0 0 0 18"></path></svg>';
+const CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+
 function langNav(currentCode, page) {
-  const links = LANGS.map((l) => {
+  const items = LANGS.map((l) => {
     const href = page === 'index.html' ? (l.code === 'en' ? '/' : `${l.base}/`) : `${l.base}/submit`;
     const cls = l.code === currentCode ? ' class="is-active" aria-current="page"' : '';
-    return `<a href="${href}"${cls} hreflang="${l.code}" title="${LANG_NAMES[l.code]}">${l.label}</a>`;
-  });
-  return `<nav class="lang-nav" aria-label="Language">${links.join('')}</nav>`;
+    return `    <a href="${href}"${cls} hreflang="${l.code}" lang="${l.code}"><span class="flag" aria-hidden="true">${LANG_FLAGS[l.code]}</span>${LANG_NAMES[l.code]}<span class="en-name">${LANG_EN[l.code]}</span></a>`;
+  }).join('\n');
+  return `<details class="lang-dd" data-lang-dd>
+  <summary aria-label="Language">${GLOBE_SVG}<span>${LANG_NAMES[currentCode]}</span>${CHEV_SVG}</summary>
+  <div class="lang-menu" role="menu">
+${items}\n  </div>
+</details>`;
 }
 
 const publicUrl = (base, page) =>
