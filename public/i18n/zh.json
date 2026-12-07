@@ -5,7 +5,9 @@
     "title": "Awesome Free Domain List — 逐项核验的 PSL 免费域名目录",
     "description": "逐项人工核验的 Public Suffix List（PSL）免费域名目录：申请条件、续期政策、NS 授权支持、Whois / RDAP 端点、注册与隐私协议，全部对照原始来源核实。",
     "submitTitle": "免费域名服务商收录指引 — Awesome Free Domain List",
-    "submitDescription": "免费域名运营者如何将 PSL 后缀提交收录到 Awesome Free Domain List：收录要求、提交流程、数据质量标准与状态标注规范。"
+    "submitDescription": "免费域名运营者如何将 PSL 后缀提交收录到 Awesome Free Domain List：收录要求、提交流程、数据质量标准与状态标注规范。",
+    "ogTitle": "Awesome Free Domain List — 逐项核验的 PSL 免费域名目录",
+    "ogDescription": "逐项人工核验的 Public Suffix List 免费域名目录：申请条件、续期政策、NS 授权、Whois / RDAP、注册与隐私协议。"
   },
   "ui": {
     "skip": "跳到数据表",

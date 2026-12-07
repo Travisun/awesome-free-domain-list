@@ -37,6 +37,7 @@ const LANGS = [
 const LANG_NAMES = { en: 'English', zh: '简体中文', ru: 'Русский', ja: '日本語', ko: '한국어', it: 'Italiano' };
 const LANG_FLAGS = { en: '🇬🇧', zh: '🇨🇳', ru: '🇷🇺', ja: '🇯🇵', ko: '🇰🇷', it: '🇮🇹' };
 const LANG_EN = { en: '', zh: 'Chinese', ru: 'Russian', ja: 'Japanese', ko: 'Korean', it: 'Italian' };
+const OG_LOCALE = { en: 'en_US', zh: 'zh_CN', ru: 'ru_RU', ja: 'ja_JP', ko: 'ko_KR', it: 'it_IT' };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const csvPath = path.join(root, 'data', 'free-domains.csv');
@@ -287,8 +288,58 @@ function hreflangTags(page) {
   return alternates.join('\n');
 }
 
+function breadcrumbLd(pageUrlStr, langObj, trail) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((name, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: i === trail.length - 1 ? pageUrlStr : SITE + '/',
+    })),
+  };
+}
+
+function organizationLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Awesome Free Domain List',
+    url: SITE,
+    logo: `${SITE}/favicon.svg`,
+    description: 'A hand-verified directory of free, registrable domains in the Public Suffix List.',
+  };
+}
+
 function jsonLdIndex(langObj, pageUrlStr, data) {
+  const condSentence = (d) => {
+    const first = String(d.conditions || '').split(/(?<=[.;])\s/)[0] || '';
+    return `${d.provider} — ${first}`.slice(0, 300);
+  };
   const payload = [
+    breadcrumbLd(pageUrlStr, langObj, [langObj.ui.navData]),
+    organizationLd(),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Free registrable domain suffixes in the Public Suffix List',
+      numberOfItems: data.domains.length,
+      itemListElement: data.domains.map((d, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Thing',
+          name: d.etld,
+          description: condSentence(d),
+          additionalProperty: [
+            { '@type': 'PropertyValue', name: 'provider', value: d.provider },
+            { '@type': 'PropertyValue', name: 'nsDelegation', value: d.ns ? 'Yes' : 'No' },
+            { '@type': 'PropertyValue', name: 'status', value: d.status },
+          ],
+        },
+      })),
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -339,19 +390,23 @@ function guideSections(guide) {
 }
 
 function jsonLdGuide(langObj, pageUrlStr) {
-  const payload = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: langObj.guide.title,
-    description: langObj.meta.submitDescription,
-    url: pageUrlStr,
-    inLanguage: langObj.lang,
+  const payload = [
+    breadcrumbLd(pageUrlStr, langObj, [langObj.ui.navGuide]),
+    organizationLd(),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: langObj.guide.title,
+      description: langObj.meta.submitDescription,
+      url: pageUrlStr,
+      inLanguage: langObj.lang,
     step: guideSections(langObj.guide).map((s) => ({
       '@type': 'HowToStep',
       name: s.h.replace(/^(\d+\.\s*)/, ''),
       text: s.p.replace(/<[^>]+>/g, ''),
     })),
-  };
+    },
+  ];
   return `<script type="application/ld+json">${JSON.stringify(payload)}</script>`;
 }
 
@@ -429,6 +484,12 @@ function renderPages(data) {
         HREFLANG: hreflangTags(tplName === 'index.html' ? 'index.html' : GUIDE_PATH),
         LANG_NAV: langNav(lang.code, tplName),
         I18N_JSON: JSON.stringify(jsI18n),
+        OG_TYPE: tplName === 'index.html' ? 'website' : 'article',
+        OG_LOCALE: OG_LOCALE[lang.code],
+        OG_LOCALE_ALTERNATES: LANGS
+          .filter((l) => l.code !== lang.code)
+          .map((l) => `  <meta property="og:locale:alternate" content="${OG_LOCALE[l.code]}" />`)
+          .join('\n'),
         ...stats,
         ...p.extra,
       });

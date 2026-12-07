@@ -5,7 +5,9 @@
     "title": "Awesome Free Domain List — Public Suffix List の無料ドメイン検証リスト",
     "description": "Public Suffix List（PSL）に登録されている無料で取得可能なドメイン接尾辞の検証済みディレクトリ。申請条件、更新ポリシー、NS 委譲の可否、Whois / RDAP エンドポイント、利用規約とプライバシーポリシーを一次情報で一つずつ確認。",
     "submitTitle": "掲載ガイド（運営者向け）— Awesome Free Domain List",
-    "submitDescription": "無料ドメイン運営者が PSL 接尾辞を Awesome Free Domain List に掲載する方法：要件、申請手順、データ品質基準、ステータス表記のルール。"
+    "submitDescription": "無料ドメイン運営者が PSL 接尾辞を Awesome Free Domain List に掲載する方法：要件、申請手順、データ品質基準、ステータス表記のルール。",
+    "ogTitle": "Awesome Free Domain List — PSL 無料ドメイン検証リスト",
+    "ogDescription": "PSL 掲載の無料取得可能ドメイン接尾辞の検証済みディレクトリ。申請条件・更新ポリシー・NS 委譲・Whois / RDAP を一次情報で確認。"
   },
   "ui": {
     "skip": "データ表へスキップ",

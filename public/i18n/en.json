@@ -5,7 +5,9 @@
     "title": "Awesome Free Domain List — Verified Free Domains in the Public Suffix List",
     "description": "A hand-verified directory of free, registrable domain suffixes in the Public Suffix List (PSL): application requirements, renewal policy, NS delegation support, Whois/RDAP endpoints, terms and privacy — checked entry by entry.",
     "submitTitle": "List Your Free Domain Service — Awesome Free Domain List",
-    "submitDescription": "How free domain operators can get their PSL suffix listed on Awesome Free Domain List: requirements, submission steps, data quality standards and status marking."
+    "submitDescription": "How free domain operators can get their PSL suffix listed on Awesome Free Domain List: requirements, submission steps, data quality standards and status marking.",
+    "ogTitle": "Awesome Free Domain List — Verified Free Domains in the Public Suffix List",
+    "ogDescription": "A hand-verified directory of free, registrable domain suffixes in the PSL: requirements, renewal, NS delegation, Whois/RDAP, terms and privacy."
   },
   "ui": {
     "skip": "Skip to data table",
