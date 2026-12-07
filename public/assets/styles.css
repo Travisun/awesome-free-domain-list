@@ -325,3 +325,66 @@ html:not(.dark) .icon-moon { display: none; }
 .footer-bottom a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Language switcher + GitHub widget ---------- */
+.header-inner { flex-wrap: wrap; }
+.lang-nav { display: none; gap: 0.15rem; margin-left: auto; }
+.lang-nav a {
+  color: var(--muted-foreground); text-decoration: none; font-size: 0.75rem;
+  padding: 0.2rem 0.45rem; border-radius: 6px; white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.lang-nav a:hover { color: var(--foreground); background: var(--hover); }
+.lang-nav a.is-active { color: var(--foreground); font-weight: 600; background: var(--muted); }
+@media (min-width: 720px) { .lang-nav { display: flex; } }
+
+.gh-widget {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  height: 1.75rem; padding: 0 0.6rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card); color: var(--foreground); text-decoration: none;
+  font-size: 0.72rem; font-weight: 500; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.gh-widget:hover { background: var(--hover); border-color: var(--ring); }
+.gh-widget svg { color: var(--orange); flex: none; }
+.gh-stars { font-variant-numeric: tabular-nums; font-weight: 600; }
+.gh-repo { color: var(--muted-foreground); }
+@media (max-width: 900px) { .gh-repo { display: none; } }
+@media (max-width: 380px) { .gh-widget { display: none; } }
+
+/* ---------- Compact hero / article / guide ---------- */
+.hero-compact { padding: 2.5rem 0 1.5rem; }
+.article-section { padding: 1rem 0 3.5rem; }
+.article-section .guide-section { max-width: 46rem; margin-bottom: 1.5rem; }
+.article-section .guide-section h2 {
+  font-size: 1.1rem; letter-spacing: -0.02em; margin: 0 0 0.5rem;
+}
+.article-section .guide-section p { margin: 0; color: var(--muted-foreground); }
+.article-section .guide-section p a, .data-note a, .faq-section details p a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.card-panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-card);
+  padding: 1.4rem 1.5rem; max-width: 46rem;
+}
+.card-panel h2 { font-size: 1.1rem; margin: 0 0 0.9rem; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li {
+  position: relative; padding: 0.25rem 0 0.25rem 1.6rem;
+  color: var(--foreground); font-size: 0.9rem;
+}
+.checklist li::before {
+  content: "✓"; position: absolute; left: 0; top: 0.25rem;
+  color: var(--green); font-weight: 700;
+}
+.guide-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.guide-cta-section { padding: 0.5rem 0 2rem; }
+.guide-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-card);
+  padding: 1.3rem 1.5rem;
+}
+.guide-cta h2 { margin: 0 0 0.2rem; font-size: 1.15rem; letter-spacing: -0.02em; }
+.guide-cta p { margin: 0; }

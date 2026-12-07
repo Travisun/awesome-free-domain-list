@@ -1,0 +1,157 @@
+{
+  "lang": "it",
+  "dir": "ltr",
+  "meta": {
+    "title": "Awesome Free Domain List — Domini gratuiti verificati nella Public Suffix List",
+    "description": "Una directory verificata manualmente dei suffissi gratuiti e registrabili della Public Suffix List (PSL): requisiti di registrazione, politica di rinnovo, supporto alla delega NS, endpoint Whois/RDAP, termini e privacy — controllati voce per voce.",
+    "submitTitle": "Guida per gli operatori — Awesome Free Domain List",
+    "submitDescription": "Come gli operatori di domini gratuiti possono inserire il proprio suffisso PSL in Awesome Free Domain List: requisiti, procedura di invio, standard di qualità dei dati e marcatura dello stato."
+  },
+  "ui": {
+    "skip": "Vai alla tabella dati",
+    "navData": "Dati",
+    "navFaq": "FAQ",
+    "navGuide": "Per operatori",
+    "navGithub": "GitHub",
+    "themeToggle": "Cambia tema scuro",
+    "ghWidgetLabel": "Metti una stella alla repo su GitHub",
+    "kickerBadge": "Verificato su PSL",
+    "kickerText": "ogni voce verificata manualmente sulle fonti primarie",
+    "heroTitle": "Domini gratuiti, verificati voce per voce.",
+    "heroSub": "Una directory curata dei suffissi della <strong>Public Suffix List (PSL)</strong> realmente registrabili gratuitamente — requisiti, politica di rinnovo, delega NS, endpoint Whois / RDAP, termini e privacy, tutto verificato sulle fonti primarie.",
+    "searchPlaceholder": "Cerca suffisso, provider o condizioni…",
+    "browseData": "Vedi i dati",
+    "statSuffixes": "suffissi verificati",
+    "statProviders": "provider",
+    "statNs": "con delega NS",
+    "statDate": "ultima verifica",
+    "filterAll": "Tutti",
+    "filterNs": "Delega NS",
+    "filterNp": "Non profit e community",
+    "filterDns": "DNS dinamico",
+    "filterWarn": "Con problemi",
+    "thDomain": "Dominio",
+    "thProvider": "Provider",
+    "thPsl": "PSL",
+    "thNs": "Delega NS",
+    "thConditions": "Condizioni e rinnovo",
+    "thStatus": "Stato",
+    "thLinks": "Link",
+    "thListed": "Data",
+    "badgePsl": "PSL ✓",
+    "badgeNo": "No",
+    "statusActive": "Attivo",
+    "linkApply": "Registrati",
+    "linkWhois": "Whois",
+    "linkRdap": "RDAP",
+    "linkTerms": "Termini",
+    "linkPrivacy": "Privacy",
+    "linkNone": "N/D",
+    "loading": "Caricamento dati…",
+    "noMatch": "Nessun suffisso corrispondente. Prova con un altro termine.",
+    "loadError": "Caricamento dati non riuscito:",
+    "loadErrorHint": "Verifica che esista il file generato <code>/data/free-domains.json</code>.",
+    "copied": "Copiato ✓",
+    "copyTip": "Clicca per copiare",
+    "resultsSuffix": "risultati",
+    "dataNote": "Fonte dati: <code>data/free-domains.csv</code> (testo semplice, si apre direttamente in Excel; unica fonte di verità nel repository), convertito in <a href=\"/data/free-domains.json\">JSON</a> alla build. Trovato un errore? <a href=\"https://github.com/Travisun/awesome-free-domain-list/pulls\" target=\"_blank\" rel=\"noopener\">Invia una PR</a> — la CI valida ogni modifica.",
+    "faqTitle": "Domande frequenti",
+    "guideTitle": "Guida per gli operatori",
+    "guideIntro": "Gestisci un servizio di domini gratuiti? Scopri come farti inserire nell'elenco.",
+    "guideCta": "Leggi la guida per operatori",
+    "footerProject": "Progetto",
+    "footerRepo": "Repository GitHub",
+    "footerCsv": "Scarica i dati (CSV)",
+    "footerSuggest": "Proponi un dominio",
+    "footerJson": "Dati JSON",
+    "footerRef": "Riferimenti",
+    "footerPsl": "Public Suffix List",
+    "footerCf": "Cloudflare Pages",
+    "footerAbout": "Info",
+    "footerMethod": "Metodo di verifica",
+    "footerGuide": "Guida per operatori",
+    "footerDisclaimer": "Disclaimer",
+    "footerBottomLeft": "© 2026 Awesome Free Domain List",
+    "footerBottomRight": "Dati solo per ricerca e riferimento — rispetta sempre i termini di ciascun provider.",
+    "loadingRow": "Caricamento dati…"
+  },
+  "faq": [
+    {
+      "q": "Che cos'è la Public Suffix List (PSL)?",
+      "a": "La PSL è un elenco di suffissi pubblici mantenuto da Mozilla. I suffissi presenti nell'elenco (come eu.org o dpdns.org) sono trattati da browser, autorità di certificazione e strumenti di sicurezza come domini registrabili indipendenti: i cookie sono isolati tra sottodomini e i certificati vengono emessi come per i normali domini. L'inclusione nella PSL è il segnale più affidabile che un suffisso gratuito si comporti come un vero dominio e non come un sottodominio privato."
+    },
+    {
+      "q": "Cosa significa \"delega NS\" e perché è importante?",
+      "a": "Significa che puoi puntare il sottodominio ai tuoi nameserver autoritativi (per esempio Cloudflare o un BIND self-hosted), ottenendo il pieno controllo del DNS — funzionalmente come possedere un dominio indipendente. I servizi senza delega NS consentono solo di aggiungere record A / AAAA / CNAME / TXT dal loro pannello."
+    },
+    {
+      "q": "Questi domini sono davvero gratuiti per sempre?",
+      "a": "L'elenco include solo suffissi registrabili gratuitamente al momento, ma il dettaglio varia: alcuni sono gratuiti per sempre senza rinnovo (eu.org), la maggior parte dei servizi DNS dinamici ricicla i domini inutilizzati, e alcuni sono sospesi o dismessi — segnalati nella colonna Stato. Leggi sempre i termini del provider prima di fare affidamento su un dominio gratuito."
+    },
+    {
+      "q": "Come vengono verificati e aggiornati i dati?",
+      "a": "Ogni riga viene confrontata con due fonti primarie: il file PSL ufficiale (appartenenza) e il sito o la documentazione ufficiale del provider (condizioni, termini, endpoint); Whois e RDAP vengono effettivamente interrogati, non copiati. Il CSV nel repository è l'unica fonte di verità, chiunque può proporre correzioni con una pull request e la CI riverifica ogni voce contro il PSL aggiornato."
+    },
+    {
+      "q": "Qual è la differenza tra un dominio gratuito in PSL e un sottodominio di piattaforma come user.github.io?",
+      "a": "Con un suffisso PSL aperto alla registrazione registri la tua etichetta (you.example.org) e controlli i suoi record DNS — o addirittura deleghi l'intero sottodominio ai tuoi nameserver. I sottodomini di piattaforma come user.github.io sono vincolati all'hosting di quella piattaforma: non puoi puntarvi record arbitrari né spostarli altrove."
+    },
+    {
+      "q": "Posso usare questi domini con Cloudflare?",
+      "a": "Sì, per i servizi che supportano la delega NS: aggiungi il dominio come zona su Cloudflare e imposta i nameserver Cloudflare assegnati presso il provider (è l'uso tipico di eu.org, dpdns.org, pp.ua e is-a.dev). I servizi solo-record non possono essere delegati, ma alcuni possono essere esposti tramite configurazioni Cloudflare SaaS/CNAME."
+    },
+    {
+      "q": "Posso ottenere certificati HTTPS / SSL per un dominio gratuito?",
+      "a": "Sì. Let's Encrypt e le altre autorità ACME emettono certificati per i suffissi presenti nella PSL come per i normali domini. I certificati wildcard richiedono la sfida DNS-01: serve la delega NS verso un provider DNS con API o un servizio che supporti i record TXT."
+    },
+    {
+      "q": "Posso usare un dominio gratuito per la posta elettronica?",
+      "a": "Sì, se il provider supporta i record MX, SPF e DKIM — ma valuta sia il supporto dei record sia la reputazione del suffisso: alcuni suffissi gratuiti sono molto abusati e finiscono nei filtri antispam. I servizi DNS dinamici con record limitati (per esempio DuckDNS, solo A / AAAA / TXT) non possono ospitare la posta."
+    },
+    {
+      "q": "Perché alcuni servizi richiedono un account GitHub?",
+      "a": "I progetti gestiti dalla community (is-a.dev, js.org, DigitalPlat) usano pull request e controlli sull'account come meccanismo anti-abuso gratuito: forniscono una traccia di identità e una cronologia di revisione pubblica senza un team retribuito. Alcuni, come us.kg nella fase KYC, richiedono inoltre un account con una certa anzianità."
+    },
+    {
+      "q": "Cosa succede se un provider chiude o viene sospeso?",
+      "a": "Succede: la registrazione di us.kg è stata sospesa dal registro .kg per abusi, deSEC ha sospeso le registrazioni di dedyn.io dopo un picco di abusi, e co.pl è diventato a pagamento. Prediligi servizi con una lunga storia, mantieni il DNS portabile (la delega NS aiuta) e tieni d'occhio la colonna Stato — le voci sospese e dismesse vengono marcate, non rimosse in silenzio."
+    },
+    {
+      "q": "Posso usare un dominio gratuito in produzione o per un'attività?",
+      "a": "Molti termini limitano l'uso commerciale: eu.org accetta piccoli siti commerciali solo come ultima risorsa e is-a.dev li rifiuta categoricamente. I domini gratuiti sono perfetti per hobby, portfolio, homelab e demo; per tutto ciò che è critico per business, un dominio a pagamento costa pochi dollari l'anno ed elimina il rischio fornitore."
+    },
+    {
+      "q": "Perché alcune voci indicano \"N/D\" per Whois o RDAP?",
+      "a": "I sottodomini condivisi di terzo livello di solito non hanno dati di registro pubblici — interrogando il dominio padre si scopre solo il provider, non tu. Indichiamo N/D dopo aver effettivamente provato gli endpoint più diffusi, invece di copiare link che non funzionano più."
+    },
+    {
+      "q": "Gestisco un servizio di domini gratuiti. Come faccio a essere inserito?",
+      "a": "Vedi la guida per operatori: fai prima accettare il tuo suffisso nella PSL, poi invia una pull request con i dettagli verificati (oppure compila il modulo issue) e la CI convaliderà la voce. L'inserimento è gratuito; chiediamo solo di tenere aggiornate le informazioni di stato."
+    }
+  ],
+  "guide": {
+    "title": "Per gli operatori — Inserisci il tuo servizio di domini gratuiti",
+    "intro": "Awesome Free Domain List è una directory verificata manualmente dei suffissi gratuiti e registrabili della Public Suffix List. Gli operatori possono richiedere l'inserimento gratuitamente: questa pagina spiega requisiti e procedura.",
+    "s1h": "1. Verifica i requisiti",
+    "s1p": "Il tuo suffisso deve già figurare nel <a href=\"https://publicsuffix.org/list/public_suffix_list.dat\" target=\"_blank\" rel=\"noopener\">file PSL ufficiale</a> (sezione PRIVATE). Se non è presente, invialo prima al repository Mozilla <a href=\"https://github.com/publicsuffix/list\" target=\"_blank\" rel=\"noopener\">publicsuffix/list</a>: la PSL richiede registrazione aperta, infrastruttura nameserver reale e operazione stabile — le stesse qualità che cerca questa directory. Servono inoltre termini di servizio pubblicati e un flusso di registrazione realmente funzionante.",
+    "s2h": "2. Prepara la voce",
+    "s2p": "Una riga CSV per suffisso, con le 14 colonne documentate nel <a href=\"https://github.com/Travisun/awesome-free-domain-list#columns\" target=\"_blank\" rel=\"noopener\">README</a>: suffisso, nome del provider, presenza in PSL, supporto delega NS, condizioni e rinnovo, URL di registrazione, Whois, RDAP, termini, privacy, stato, categoria, note e data di verifica. Tutto in inglese e ogni campo non-URL deve essere verificabile dalle tue pagine ufficiali.",
+    "s3h": "3. Invia",
+    "s3p": "Apri una pull request che aggiunge la tua riga a <code>data/free-domains.csv</code> (un template pronto è nel <a href=\"https://github.com/Travisun/awesome-free-domain-list/blob/main/.github/PULL_REQUEST_TEMPLATE.md\" target=\"_blank\" rel=\"noopener\">template PR</a>), oppure compila il <a href=\"https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml\" target=\"_blank\" rel=\"noopener\">modulo di proposta dominio</a> e un manutentrore la inserirà. La CI verifica automaticamente lo schema e riverifica l'appartenenza alla PSL su ogni PR.",
+    "s4h": "4. Standard di qualità dei dati",
+    "s4p": "I campi Whois e RDAP devono riflettere la realtà: se i tuoi sottodomini non hanno un canale Whois/RDAP pubblico, scrivi N/D — dopo aver sondato gli endpoint rifiuteremo URL inventati. Le condizioni devono indicare onestamente limiti (quote per account, passaggi KYC) e regole di rinnovo/riciclo. I testi di marketing vanno sul tuo sito; questa tabella è un riferimento fattuale.",
+    "s5h": "5. Mantieni lo stato aggiornato",
+    "s5p": "I valori di stato sono <code>Active</code>, <code>Registration paused</code> o <code>Discontinued</code>. Se sospendi le registrazioni, cambi condizioni o chiudi il servizio, apri una issue: aggiorneremo la voce. La precisione protegge i tuoi utenti e la credibilità di questa directory.",
+    "s6h": "6. Dopo l'inserimento",
+    "s6p": "Puoi linkare liberamente questa pagina dal tuo sito. I dati sono CC0 e utilizzabili dai tuoi strumenti tramite l'endpoint JSON.",
+    "checklistTitle": "Checklist di invio",
+    "checklist": [
+      "Il suffisso è nel file PSL ufficiale (linka la riga)",
+      "La registrazione è attualmente gratuita e aperta (o lo stato è marcato onestamente)",
+      "Le condizioni coprono requisiti account, flusso di approvazione, quote e politica di rinnovo",
+      "I campi Whois / RDAP riflettono l'esito reale delle verifiche",
+      "Gli URL di termini e privacy puntano a pagine ufficiali",
+      "Voce in inglese, data di verifica in formato YYYY-MM-DD"
+    ]
+  }
+}

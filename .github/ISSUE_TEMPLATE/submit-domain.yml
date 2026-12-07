@@ -1,79 +1,79 @@
-name: 提交免费域名建议
-description: 推荐一个 PSL 中可免费注册的域名后缀（信息会被维护者核实后录入 CSV）
-title: "[域名建议] example.org"
+name: Suggest a free domain
+description: Recommend a free, registrable domain suffix in the PSL (a maintainer will verify and add it to the CSV)
+title: "[Domain suggestion] example.org"
 labels: ["domain-suggestion"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢贡献！请尽量填全以下信息，并**务必给出官方来源链接**。
-        也可以直接 fork 仓库编辑 `data/free-domains.csv` 提 PR（推荐，见 PR 模板）。
+        Thanks for contributing! Please fill in as much as possible and **always include official source links**.
+        Even better: fork the repo and edit `data/free-domains.csv` directly (see the PR template).
   - type: input
     id: etld
     attributes:
-      label: 域名后缀
-      description: PSL 私有分区中收录的后缀，如 eu.org
+      label: Domain suffix
+      description: A suffix listed in the PSL PRIVATE section, e.g. eu.org
       placeholder: example.org
     validations:
       required: true
   - type: input
     id: psl-evidence
     attributes:
-      label: PSL 收录证据
-      description: PSL 文件中的所在行或 grep 结果（https://publicsuffix.org/list/public_suffix_list.dat）
+      label: PSL membership evidence
+      description: Line number or grep result from https://publicsuffix.org/list/public_suffix_list.dat
     validations:
       required: true
   - type: input
     id: provider
     attributes:
-      label: 提供商 / 运营方
-      placeholder: 以官网页脚、条款主体或 PSL 提交注释为准
+      label: Provider / operator
+      description: Per the site footer, terms, or the PSL submitter comment
     validations:
       required: true
   - type: dropdown
     id: ns
     attributes:
-      label: 是否支持 NS 授权
+      label: NS delegation supported?
       options:
-        - 是（可委托给自己的 nameserver）
-        - 否（仅平台 DNS 记录托管）
+        - "Yes (delegate to your own nameservers)"
+        - "No (record hosting in the provider's panel only)"
     validations:
       required: true
   - type: textarea
     id: conditions
     attributes:
-      label: 申请条件与续期政策
-      description: 账户要求、审批流程、数量限制、是否永久免费、回收政策
+      label: Conditions & renewal policy
+      description: Account requirements, review flow, quotas, whether it is free forever, recycling rules
     validations:
       required: true
   - type: input
     id: apply-url
     attributes:
-      label: 申请网址
+      label: Apply URL
     validations:
       required: true
   - type: textarea
     id: whois-rdap
     attributes:
-      label: Whois / RDAP 情况
-      description: 请实际测试后填写可用渠道 URL；查不到的如实写「无」
+      label: Whois / RDAP findings
+      description: Probe first, then list any working channel URL; write None for channels that do not answer
   - type: input
     id: agreement-url
     attributes:
-      label: 注册协议（服务条款）URL
+      label: Terms of service URL
   - type: input
     id: privacy-url
     attributes:
-      label: 隐私政策 URL
+      label: Privacy policy URL
   - type: textarea
     id: sources
     attributes:
-      label: 来源链接
-      description: 官网 / 官方文档 / 官方 GitHub，越多越好
+      label: Sources
+      description: Official site / docs / GitHub links — the more the better
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
-      label: 备注
-      description: 注册局归属、机制细节、时效性警告等
+      label: Notes
+      description: Registry, mechanics, freshness warnings, etc.

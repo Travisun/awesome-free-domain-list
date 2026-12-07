@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Public Free Suffix</title>
+<meta name="description" content="Public Free Suffix announcements, progress updates, and tutorials.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="PFS">
+<meta name="google-adsense-account" content="ca-pub-3768107585837076">
+<meta property="og:image" content="https://publicfreesuffix.org/logo.png">
+<link rel="alternate" type="application/rss+xml" title="Public Free Suffix Blog" href="/feed.xml">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<!-- Cookie 同意管控：分析统计（GTM + Umami）与营销广告（AdSense）一律在用户明确同意后才注入，
+     拒绝或未作选择的访客不加载任何第三方追踪脚本（GDPR / ePrivacy 阻断式同意） -->
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><img class="brand-mark" src="/logo.png" alt="" aria-hidden="true" width="34" height="34"><span class="brand-text"><span class="brand-name">PFS <em>/</em> PUBLIC_FREE_SUFFIX</span><span class="brand-tag">// ai-agent friendly. free domains &amp; dns.</span></span></a>
+<nav class="site-nav" aria-label="Main"><a href="/">HOME</a><a href="/about/">ABOUT</a><a href="/apply/">APPLY</a><a href="/byos/">BYOS</a><a href="https://s.eus/en/whois" target="_blank" rel="noopener">WHOIS</a><a href="/report/">REPORT</a><span class="current">BLOG</span><a href="/legal/">LEGAL</a><a href="https://s.eus/" target="_blank" rel="noopener">DISCUSS</a><a href="/contact/">CONTACT</a> <a class="star-badge" href="https://github.com/PublicFreeSuffix/PublicFreeSuffix" target="_blank" rel="noopener" aria-label="GitHub repository, 386 stars" title="GitHub stars"><i class="ri-github-line" aria-hidden="true"></i>★ <span id="gh-stars">386</span></a></nav>
+<button type="button" class="menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ri-menu-3-line"></i></button>
+</div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+<div class="mobile-backdrop" id="mobile-menu-backdrop"></div>
+<div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="mobile-panel-head">
+<span>Menu</span>
+<button type="button" class="mobile-close" id="mobile-menu-close" aria-label="Close menu"><i class="ri-close-line"></i></button>
+</div>
+<nav aria-label="Mobile">
+<a class="mobile-link" href="/"><i class="ri-home-4-line"></i> HOME</a>
+<a class="mobile-link" href="/about/"><i class="ri-information-line"></i> ABOUT</a>
+<a class="mobile-link" href="/apply/"><i class="ri-apps-2-add-line"></i> APPLY</a>
+<a class="mobile-link" href="/byos/"><i class="ri-git-branch-line"></i> BYOS</a>
+<a class="mobile-link" href="https://s.eus/en/whois" target="_blank" rel="noopener"><i class="ri-user-search-line"></i> WHOIS</a>
+<a class="mobile-link" href="/report/"><i class="ri-alarm-warning-line"></i> REPORT</a>
+<span class="mobile-link is-current"><i class="ri-article-line"></i> BLOG</span>
+<a class="mobile-link" href="/legal/"><i class="ri-file-shield-2-line"></i> LEGAL</a>
+<a class="mobile-link" href="https://s.eus/" target="_blank" rel="noopener"><i class="ri-chat-3-line"></i> DISCUSS</a>
+<a class="mobile-link" href="/contact/"><i class="ri-mail-send-line"></i> CONTACT</a>
+</nav>
+<div class="mobile-panel-foot">
+<a class="star-badge" href="https://github.com/PublicFreeSuffix/PublicFreeSuffix" target="_blank" rel="noopener" aria-label="GitHub repository, 386 stars" title="GitHub stars"><i class="ri-github-line" aria-hidden="true"></i>★ <span id="gh-stars">386</span></a>
+<a class="btn btn-primary" href="https://s.eus/domains/register" target="_blank" rel="noopener">GET A DOMAIN</a>
+</div>
+</div>
+</div>
+
+<main class="site-main">
+<div class="container">
+<div class="page-hero">
+<p class="kicker">// BLOG / TRANSMISSIONS</p>
+<h1 class="page-title">Blog &amp; <span class="hl">transmissions.</span></h1>
+<p class="page-lede">Project announcements, progress updates, and tutorials. <a href="/feed.xml">RSS feed</a></p>
+</div>
+<section class="section section-first">
+<div class="section-head">
+<div>
+<p class="section-eyebrow">// ARCHIVE</p>
+<h2 class="section-title">All <span class="hl">posts.</span></h2>
+</div>
+</div>
+<ul class="post-list">
+<li><a class="post-row" href="/blog/fs-kg-is-a-si-and-bg5-net-join-the-public-suffix-list/"><span class="post-row-title">fs.kg, is-a.si, and bg5.net Join the Public Suffix List</span><span class="post-row-date">2026-12-04</span></a></li>
+<li><a class="post-row" href="/blog/seus-dns-external-domains/"><span class="post-row-title">SEUS DNS for Domains Registered Anywhere: Hosting, SSL, One-Click Deploys, and MCP</span><span class="post-row-date">2026-11-26</span></a></li>
+<li><a class="post-row" href="/blog/introducing-seus-hosting/"><span class="post-row-title">SEUS Hosting for Personal Projects: WordPress One-Click Installs</span><span class="post-row-date">2026-11-25</span></a></li>
+<li><a class="post-row" href="/blog/introducing-pfs-free-domains-mcp/"><span class="post-row-title">PFS Free Domains MCP: Point Your AI Assistant at Your Domains</span><span class="post-row-date">2026-11-22</span></a></li>
+<li><a class="post-row" href="/blog/introducing-universal-acme-service/"><span class="post-row-title">Universal ACME Service Is Here: Trusted SSL for Every Free Domain and Host</span><span class="post-row-date">2026-11-21</span></a></li>
+<li><a class="post-row" href="/blog/introducing-vercel-binding/"><span class="post-row-title">One-Click Vercel Binding Is Here: Skip the DNS Records Entirely</span><span class="post-row-date">2026-11-21</span></a></li>
+<li><a class="post-row" href="/blog/introducing-seus-free-hosting/"><span class="post-row-title">SEUS Free Hosting Is Here: Give Your Free Domain a Home</span><span class="post-row-date">2026-11-19</span></a></li>
+<li><a class="post-row" href="/blog/tun-re-registrations-closing/"><span class="post-row-title">tun.re Registrations Are Closing: Please Migrate Before 2028</span><span class="post-row-date">2026-11-16</span></a></li>
+<li><a class="post-row" href="/blog/introducing-fs-kg/"><span class="post-row-title">fs.kg Is Here: The Name Is the Mission</span><span class="post-row-date">2026-11-14</span></a></li>
+<li><a class="post-row" href="/blog/introducing-seus-byos/"><span class="post-row-title">Bring Your Own SLD: Run a Suffix of Your Own on PFS</span><span class="post-row-date">2026-11-13</span></a></li>
+<li><a class="post-row" href="/blog/seus-dns-anycast/"><span class="post-row-title">SEUS DNS Goes Anycast: Answers From the Nearest Node, and Your Own Domain Can Join</span><span class="post-row-date">2026-10-28</span></a></li>
+<li><a class="post-row" href="/blog/introducing-seus-light-servers/"><span class="post-row-title">SEUS Light Servers Are Here: A Free IPv6 Box of Your Own</span><span class="post-row-date">2026-10-22</span></a></li>
+<li><a class="post-row" href="/blog/introducing-us-mw/"><span class="post-row-title">us.mw Is Here: Short Names, Wide Open</span><span class="post-row-date">2026-10-20</span></a></li>
+<li><a class="post-row" href="/blog/introducing-seus-dns/"><span class="post-row-title">SEUS DNS Is Here: DNS Hosting Built Into Every Free Domain</span><span class="post-row-date">2026-10-19</span></a></li>
+<li><a class="post-row" href="/blog/introducing-is-a-si/"><span class="post-row-title">is-a.si Is Here: Free Domains for the Super Intelligence Era</span><span class="post-row-date">2026-10-04</span></a></li>
+<li><a class="post-row" href="/blog/pfs-joins-linuxtg/"><span class="post-row-title">A New Era for PFS: A New Web Console, With DNS Built In</span><span class="post-row-date">2026-10-04</span></a></li>
+</ul>
+</section>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<a class="brand footer-brand" href="/"><img class="brand-mark" src="/logo.png" alt="" loading="lazy" width="34" height="34"><span class="brand-name">PUBLIC_FREE_SUFFIX</span></a>
+<p class="footer-desc">Free subdomains for developers, students, technicians, and personal users since January 1, 2025. Non-profit and community run, no annual fees ever.</p>
+<p class="footer-copy">&copy; 2025-2026 <strong>Public Free Suffix</strong></p>
+</div>
+<div>
+<p class="footer-col-title"><i class="ri-terminal-line" aria-hidden="true"></i><span>Service</span></p>
+<div class="footer-links">
+<a href="/apply/">Apply for a domain</a>
+<a href="/byos/">BYOS guide</a>
+<a href="/legal/">Legal &amp; agreements</a>
+<a href="/privacy/">Privacy &amp; cookies</a>
+<button type="button" class="footer-link-btn" data-consent-open>Cookie settings</button>
+<a href="/report/">Report abuse</a>
+<a href="https://github.com/PublicFreeSuffix/PublicFreeSuffix/blob/main/reserved_words.txt" target="_blank" rel="noopener">Reserved names list</a>
+<a href="https://s.eus/en/whois" target="_blank" rel="noopener">Whois lookup</a>
+</div>
+</div>
+<div>
+<p class="footer-col-title"><i class="ri-global-line" aria-hidden="true"></i><span>Community</span></p>
+<div class="footer-links">
+<a href="https://github.com/PublicFreeSuffix/PublicFreeSuffix" target="_blank" rel="noopener" class="footer-em">GitHub repository</a>
+<a href="https://s.eus/domains" target="_blank" rel="noopener">Domain console</a>
+<a href="/blog/">Blog</a>
+<a href="/feed.xml">RSS feed</a>
+<a href="/contact/">Contact us</a>
+<a href="mailto:abuse-report@publicfreesuffix.org">Abuse email</a>
+</div>
+</div>
+</div>
+</div>
+<div class="container footer-bottom"><span>A non-profit community project</span><span>POWERED BY <a href="https://s.eus/" target="_blank" rel="noopener">SEUS COMMUNITY</a></span></div>
+</footer>
+
+<div class="abuse-overlay" id="abuse-overlay" aria-hidden="true">
+<div class="abuse-dialog" role="dialog" aria-modal="true" aria-labelledby="abuse-title" lang="en">
+<div class="abuse-topbar">
+<p class="abuse-flag" id="abuse-flag">Report abuse</p>
+<div class="abuse-tools">
+<select id="abuse-lang" class="abuse-lang" aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+<button type="button" class="abuse-close" data-abuse-close aria-label="Close">&times;</button>
+</div>
+</div>
+<h2 id="abuse-title">Have you come across content that breaks the rules?</h2>
+<p class="abuse-context" id="abuse-context" hidden></p>
+<p id="abuse-body1">Public Free Suffix is a non-profit service for personal projects, websites, and apps. Abuse such as phishing, fraud, gambling, malware, or any other violation of the <a href="https://github.com/PublicFreeSuffix/PublicFreeSuffix/blob/main/agreements/acceptable-use-policy.md" target="_blank" rel="noopener">Acceptable Use Policy</a> is taken down without compromise. Reports from visitors like you are how we catch it fastest, and every report is reviewed.</p>
+<p id="abuse-body2">If a domain under one of our suffixes is being used to deceive or harm people, please tell us. A screenshot plus a short description of what you saw helps us investigate and act much faster.</p>
+<div class="abuse-actions">
+<a class="btn btn-danger" id="abuse-online" href="https://s.eus/report" target="_blank" rel="noopener">Report online</a>
+<a class="btn btn-outline" id="abuse-email" href="mailto:abuse-report@publicfreesuffix.org">Email abuse-report@publicfreesuffix.org</a>
+</div>
+<p class="abuse-foot"><button type="button" class="abuse-dismiss" data-abuse-close id="abuse-dismiss">Not now</button> · <span id="abuse-footnote">Thank you for helping keep this service safe and free for everyone.</span></p>
+</div>
+</div>
+
+<div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie consent" hidden>
+<div class="consent-card">
+<p class="consent-flag">// COOKIES / YOUR_CHOICE</p>
+<p class="consent-text">We use strictly necessary storage to remember this choice. Analytics and advertising scripts stay completely off until you opt in: they do not even load. Details in the <a href="/privacy/">privacy notice</a>.</p>
+<div class="consent-actions">
+<button type="button" class="btn btn-primary" id="consent-accept-all"><span>ACCEPT_ALL</span></button>
+<button type="button" class="btn btn-outline" id="consent-reject"><span>REJECT_NON_ESSENTIAL</span></button>
+<button type="button" class="btn btn-outline" id="consent-customize"><span>CUSTOMIZE</span></button>
+</div>
+</div>
+</div>
+
+<div class="consent-overlay" id="consent-overlay" aria-hidden="true">
+<div class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+<p class="consent-flag">// COOKIES / SETTINGS</p>
+<h2 id="consent-title">Cookie settings</h2>
+<p class="consent-text">Choose which categories this site may use. You can come back and change this any time via <strong>Cookie settings</strong> in the footer. <a href="/privacy/">Full privacy notice</a></p>
+<div class="consent-cat">
+<div class="consent-cat-head"><span class="consent-cat-name">Strictly necessary</span><label class="switch"><input type="checkbox" checked disabled aria-label="Strictly necessary, always on"><span class="slider"></span></label></div>
+<p>Consent choice and dialog language, kept in local storage. Always on: a consent banner that forgets your consent would be its own kind of bug.</p>
+</div>
+<div class="consent-cat">
+<div class="consent-cat-head"><span class="consent-cat-name">Analytics</span><label class="switch"><input type="checkbox" id="consent-analytics" aria-label="Allow analytics"><span class="slider"></span></label></div>
+<p>Anonymous, cookieless visit counting (Umami) and aggregate usage statistics (Google Tag Manager). Nothing loads without this.</p>
+</div>
+<div class="consent-cat">
+<div class="consent-cat-head"><span class="consent-cat-name">Marketing</span><label class="switch"><input type="checkbox" id="consent-marketing" aria-label="Allow marketing"><span class="slider"></span></label></div>
+<p>Google AdSense, which may measure and personalize ads with cookies. Nothing loads without this.</p>
+</div>
+<div class="consent-actions">
+<button type="button" class="btn btn-primary" id="consent-save"><span>SAVE_CHOICES</span></button>
+<button type="button" class="btn btn-outline" id="consent-accept-all-2"><span>ACCEPT_ALL</span></button>
+<button type="button" class="btn btn-outline" id="consent-reject-2"><span>REJECT_NON_ESSENTIAL</span></button>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var KEY = 'pfs-cookie-consent';
+  var banner = document.getElementById('consent-banner');
+  var overlay = document.getElementById('consent-overlay');
+  if (!banner || !overlay) return;
+  var analyticsBox = document.getElementById('consent-analytics');
+  var marketingBox = document.getElementById('consent-marketing');
+  var consent = null;
+  try { consent = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+  if (!consent || consent.v !== 1) consent = null;
+
+  var LOADED = { analytics: false, marketing: false };
+  function addScript(src, attrs) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    if (attrs) for (var k in attrs) s.setAttribute(k, attrs[k]);
+    document.head.appendChild(s);
+  }
+  // 按同意结果注入第三方脚本：分析统计（GTM + Umami）、营销广告（AdSense）
+  function loadScripts() {
+    if (!consent) return;
+    if (consent.analytics && !LOADED.analytics) {
+      LOADED.analytics = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      addScript('https://www.googletagmanager.com/gtm.js?id=GTM-M763256M');
+      addScript('https://stats.cuishushu.com/script.js', { 'data-website-id': '48a4dcce-b396-41c3-ace9-d5ec6f83cec6' });
+    }
+    if (consent.marketing && !LOADED.marketing) {
+      LOADED.marketing = true;
+      addScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3768107585837076', { crossorigin: 'anonymous' });
+    }
+  }
+
+  function persist(a, m) {
+    consent = { v: 1, analytics: a ? 1 : 0, marketing: m ? 1 : 0, ts: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(consent)); } catch (_) {}
+    loadScripts();
+    banner.hidden = true;
+    closeDialog();
+  }
+  function openDialog() {
+    if (analyticsBox) analyticsBox.checked = !!(consent && consent.analytics);
+    if (marketingBox) marketingBox.checked = !!(consent && consent.marketing);
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    banner.hidden = true;
+  }
+  function closeDialog() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if (!consent) banner.hidden = false;
+  }
+
+  // 老访客直接按既有选择加载脚本；新访客自动弹出横幅
+  if (consent) loadScripts();
+  else banner.hidden = false;
+
+  document.getElementById('consent-accept-all').addEventListener('click', function () { persist(true, true); });
+  document.getElementById('consent-accept-all-2').addEventListener('click', function () { persist(true, true); });
+  document.getElementById('consent-reject').addEventListener('click', function () { persist(false, false); });
+  document.getElementById('consent-reject-2').addEventListener('click', function () { persist(false, false); });
+  document.getElementById('consent-customize').addEventListener('click', openDialog);
+  document.getElementById('consent-save').addEventListener('click', function () {
+    persist(analyticsBox && analyticsBox.checked, marketingBox && marketingBox.checked);
+  });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDialog(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeDialog();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-consent-open]'), function (b) {
+    b.addEventListener('click', openDialog);
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('mobile-menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  var closeBtn = document.getElementById('mobile-menu-close');
+  var backdrop = document.getElementById('mobile-menu-backdrop');
+  if (!btn || !menu) return;
+  function open() {
+    menu.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    menu.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (backdrop) backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+<script>
+(function () {
+  var el = document.getElementById('gh-stars');
+  if (!el) return;
+  fetch('https://api.github.com/repos/PublicFreeSuffix/PublicFreeSuffix')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && typeof d.stargazers_count === 'number') {
+        el.textContent = d.stargazers_count.toLocaleString('en-US');
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  var overlay = document.getElementById('abuse-overlay');
+  if (!overlay) return;
+  var dialog = overlay.querySelector('.abuse-dialog');
+  var els = {
+    flag: document.getElementById('abuse-flag'),
+    title: document.getElementById('abuse-title'),
+    context: document.getElementById('abuse-context'),
+    body1: document.getElementById('abuse-body1'),
+    body2: document.getElementById('abuse-body2'),
+    online: document.getElementById('abuse-online'),
+    email: document.getElementById('abuse-email'),
+    dismiss: document.getElementById('abuse-dismiss'),
+    footnote: document.getElementById('abuse-footnote'),
+    close: overlay.querySelector('.abuse-close'),
+    lang: document.getElementById('abuse-lang')
+  };
+  if (!dialog || !els.lang) return;
+
+  var AUP_URL = '/legal/acceptable-use-policy/';
+
+  // 8 种语言的弹窗文案，全部按各自语言的地道表达撰写；{host} 与 {aup} 在运行时填充，
+  // 其中 {host} 一律为基础域名（子域名参数已归一，如 abuse.bg5.net → bg5.net）。
+  var I18N = {
+    'en': {
+      flag: 'Report abuse',
+      close: 'Close',
+      langLabel: 'Language',
+      title: 'Have you come across content that breaks the rules?',
+      context: 'We are monitoring subdomain abuse originating from {host}. If abuse has taken place, please be sure to report it to us through one of the channels below.',
+      aup: 'Acceptable Use Policy',
+      body1: 'Public Free Suffix is a non-profit service for personal projects, websites, and apps. Abuse such as phishing, fraud, gambling, malware, or any other violation of the {aup} is taken down without compromise. Reports from visitors like you are how we catch it fastest, and every report is reviewed.',
+      body2Official: 'If a domain under one of our suffixes is being used to deceive or harm people, please tell us. A screenshot plus a short description of what you saw helps us investigate and act much faster.',
+      body2Mirror: 'If a subdomain of {host} is being used to deceive or harm people, please tell us. A screenshot plus a short description of what you saw helps us investigate and act much faster.',
+      online: 'Report online',
+      email: 'Email abuse-report@publicfreesuffix.org',
+      dismiss: 'Not now',
+      footnote: 'Thank you for helping keep this service safe and free for everyone.'
+    },
+    'zh-CN': {
+      flag: '滥用举报',
+      close: '关闭',
+      langLabel: '切换语言',
+      title: '你是否遇到了违反规范的内容？',
+      context: '我们正在持续监控来自 {host} 的子域名滥用情况。若发现了滥用行为，请务必通过以下任一渠道向我们举报。',
+      aup: '《可接受使用政策》',
+      body1: 'Public Free Suffix 是一个面向个人项目、网站与应用的公益服务。钓鱼、欺诈、赌博、恶意软件等任何违反{aup}的内容，一经核实都会被立即下线，绝不姑息。访客的举报是我们发现问题最快的途径，每一份举报我们都会认真核查。',
+      body2Official: '如果我们旗下任一后缀下的域名被用于欺骗或危害他人，请务必告诉我们。附上一张截图和一段简短说明，能帮助我们更快地调查与处置。',
+      body2Mirror: '如果 {host} 的子域名被用于欺骗或危害他人，请务必告诉我们。附上一张截图和一段简短说明，能帮助我们更快地调查与处置。',
+      online: '在线举报',
+      email: '邮件举报 abuse-report@publicfreesuffix.org',
+      dismiss: '暂不举报',
+      footnote: '感谢您与我们一起守护这项服务的安全与免费。'
+    },
+    'zh-TW': {
+      flag: '濫用檢舉',
+      close: '關閉',
+      langLabel: '切換語言',
+      title: '你是否遇到了違反規範的內容？',
+      context: '我們正在持續監控來自 {host} 的子網域濫用情況。若發現了濫用行為，請務必透過以下任一管道向我們檢舉。',
+      aup: '《可接受使用政策》',
+      body1: 'Public Free Suffix 是一個服務個人專案、網站與應用的公益專案。釣魚、詐騙、賭博、惡意軟體等任何違反{aup}的內容，一經查證都會立即下線，絕不寬貸。訪客的檢舉是我們發現問題最快的管道，每一份檢舉我們都會仔細處理。',
+      body2Official: '如果我們旗下任一後綴下的網域被用來欺騙或危害他人，請務必告訴我們。附上一張截圖和簡短的說明，能幫助我們更快地調查與處置。',
+      body2Mirror: '如果 {host} 的子網域被用來欺騙或危害他人，請務必告訴我們。附上一張截圖和簡短的說明，能幫助我們更快地調查與處置。',
+      online: '線上檢舉',
+      email: '以電子郵件檢舉 abuse-report@publicfreesuffix.org',
+      dismiss: '暫不檢舉',
+      footnote: '感謝您與我們一起守護這項服務的安全與免費。'
+    },
+    'ja': {
+      flag: '滥用報告',
+      close: '閉じる',
+      langLabel: '言語の切り替え',
+      title: '規約に違反するコンテンツを見かけましたか？',
+      context: '現在、{host} におけるサブドメインの滥用を監視しています。滥用が確認された場合は、以下のいずれかの方法から必ずご報告ください。',
+      aup: 'Acceptable Use Policy（利用ポリシー）',
+      body1: 'Public Free Suffix は、個人のプロジェクトやウェブサイト・アプリのために運営されている非営利プロジェクトです。フィッシング、詐欺、ギャンブル、マルウェアなど、{aup}に違反するコンテンツは、確認次第すべて削除されます。皆さまからの報告は問題を最も早く発見する手がかりとなり、いただいた報告はすべて確認しています。',
+      body2Official: '本サービスのいずれかのサフィックス下にあるドメインが、欺瞞や被害を目的として使われている場合は、ぜひお知らせください。スクリーンショットと簡単な説明を添えていただければ、調査と対応がぐっと速くなります。',
+      body2Mirror: '{host} のサブドメインが欺瞞や被害を目的として使われている場合は、ぜひお知らせください。スクリーンショットと簡単な説明を添えていただければ、調査と対応がぐっと速くなります。',
+      online: 'オンラインで報告',
+      email: 'メールで報告 abuse-report@publicfreesuffix.org',
+      dismiss: '閉じる',
+      footnote: 'このサービスの安全と無料を守るご協力に、心より感謝いたします。'
+    },
+    'ko': {
+      flag: '악용 신고',
+      close: '닫기',
+      langLabel: '언어 변경',
+      title: '규정을 위반하는 콘텐츠를 보셨나요?',
+      context: '현재 {host}에서 발생하는 서브도메인 악용을 모니터링하고 있습니다. 악용이 확인되었다면 아래 방법 중 하나로 반드시 신고해 주시기 바랍니다.',
+      aup: 'Acceptable Use Policy(허용 이용 정책)',
+      body1: 'Public Free Suffix는 개인 프로젝트와 웹사이트·앱을 위해 운영되는 비영리 프로젝트입니다. 피싱, 사기, 도박, 악성코드 등 {aup}를 위반하는 콘텐츠는 확인되는 대로 예외 없이 차단합니다. 방문자 여러분의 신고는 문제를 가장 빨리 발견하는 길이며, 모든 신고를 꼼꼼히 검토하고 있습니다.',
+      body2Official: '저희 서픽스 아래의 도메인이 사람을 속이거나 해를 끼치는 데 쓰이고 있다면 알려주세요. 스크린샷과 간단한 설명을 함께 보내주시면 더 빠르게 조사하고 조치할 수 있습니다.',
+      body2Mirror: '{host}의 서브도메인이 사람을 속이거나 해를 끼치는 데 쓰이고 있다면 알려주세요. 스크린샷과 간단한 설명을 함께 보내주시면 더 빠르게 조사하고 조치할 수 있습니다.',
+      online: '온라인으로 신고',
+      email: '이메일로 신고 abuse-report@publicfreesuffix.org',
+      dismiss: '나중에',
+      footnote: '이 서비스를 안전하고 무료로 지키는 데 함께해 주셔서 감사합니다.'
+    },
+    'es': {
+      flag: 'Denunciar abuso',
+      close: 'Cerrar',
+      langLabel: 'Cambiar de idioma',
+      title: '¿Has visto contenido que incumple las normas?',
+      context: 'Estamos supervisando el abuso de subdominios procedente de {host}. Si has detectado un abuso, por favor infórmanos a través de cualquiera de los canales indicados abajo.',
+      aup: 'Política de Uso Aceptable',
+      body1: 'Public Free Suffix es un proyecto sin ánimo de lucro dedicado a los proyectos personales, los sitios web y las aplicaciones. El abuso, ya sea phishing, fraude, apuestas, malware o cualquier otra infracción de la {aup}, se retira sin excepciones. Los avisos de visitantes como tú son la forma más rápida de detectarlo, y cada denuncia se revisa.',
+      body2Official: 'Si un dominio bajo alguno de nuestros sufijos se está usando para engañar o perjudicar a otras personas, dínoslo. Una captura de pantalla junto con una breve descripción de lo que viste nos ayuda a investigar y actuar mucho más deprisa.',
+      body2Mirror: 'Si un subdominio de {host} se está usando para engañar o perjudicar a otras personas, dínoslo. Una captura de pantalla junto con una breve descripción de lo que viste nos ayuda a investigar y actuar mucho más deprisa.',
+      online: 'Denunciar en línea',
+      email: 'Escribir a abuse-report@publicfreesuffix.org',
+      dismiss: 'Ahora no',
+      footnote: 'Gracias por ayudarnos a mantener este servicio seguro y gratuito para todo el mundo.'
+    },
+    'fr': {
+      flag: 'Signaler un abus',
+      close: 'Fermer',
+      langLabel: 'Changer de langue',
+      title: 'Avez-vous vu un contenu qui enfreint les règles\u00A0?',
+      context: 'Nous surveillons les abus de sous-domaines émanant de {host}. Si vous en avez constaté un, merci de nous le signaler par l’un des canaux indiqués ci-dessous.',
+      aup: 'Politique d’utilisation acceptable',
+      body1: 'Public Free Suffix est un projet à but non lucratif dédié aux projets personnels, aux sites web et aux applications. Les abus, qu’il s’agisse de hameçonnage, de fraude, de jeux d’argent, de logiciels malveillants ou de toute autre violation de la {aup}, sont retirés sans exception. Les signalements de visiteurs comme vous sont le moyen le plus rapide de les détecter, et chacun d’eux est examiné.',
+      body2Official: 'Si un domaine sous l’un de nos suffixes sert à tromper ou à nuire, faites-le nous savoir. Une capture d’écran accompagnée d’une brève description de ce que vous avez vu nous aide à enquêter et à agir bien plus vite.',
+      body2Mirror: 'Si un sous-domaine de {host} sert à tromper ou à nuire, faites-le nous savoir. Une capture d’écran accompagnée d’une brève description de ce que vous avez vu nous aide à enquêter et à agir bien plus vite.',
+      online: 'Signaler en ligne',
+      email: 'Écrire à abuse-report@publicfreesuffix.org',
+      dismiss: 'Plus tard',
+      footnote: 'Merci de contribuer à garder ce service sûr et gratuit pour tout le monde.'
+    },
+    'de': {
+      flag: 'Missbrauch melden',
+      close: 'Schließen',
+      langLabel: 'Sprache wechseln',
+      title: 'Ist Ihnen ein Inhalt aufgefallen, der gegen die Regeln verstößt?',
+      context: 'Wir überwachen Subdomain-Missbrauch von {host}. Falls Ihnen ein Missbrauch aufgefallen ist, melden Sie ihn bitte über einen der unten genannten Wege.',
+      aup: 'Richtlinie zur akzeptablen Nutzung',
+      body1: 'Public Free Suffix ist ein gemeinnütziges Projekt für persönliche Projekte, Websites und Apps. Missbrauch, sei es Phishing, Betrug, Glücksspiel, Schadsoftware oder ein anderer Verstoß gegen die {aup}, wird ausnahmslos entfernt. Hinweise von Besuchern wie Ihnen sind der schnellste Weg, Missbrauch zu entdecken, und jede Meldung wird geprüft.',
+      body2Official: 'Wenn eine Domain unter einem unserer Suffixe dazu benutzt wird, Menschen zu täuschen oder zu schaden, sagen Sie uns Bescheid. Ein Screenshot zusammen mit einer kurzen Beschreibung dessen, was Sie gesehen haben, hilft uns, deutlich schneller zu untersuchen und zu handeln.',
+      body2Mirror: 'Wenn eine Subdomain von {host} dazu benutzt wird, Menschen zu täuschen oder zu schaden, sagen Sie uns Bescheid. Ein Screenshot zusammen mit einer kurzen Beschreibung dessen, was Sie gesehen haben, hilft uns, deutlich schneller zu untersuchen und zu handeln.',
+      online: 'Online melden',
+      email: 'E-Mail an abuse-report@publicfreesuffix.org',
+      dismiss: 'Später',
+      footnote: 'Danke, dass Sie mithelfen, diesen Dienst für alle sicher und kostenlos zu halten.'
+    }
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // URL 查询参数 ?intent_report=<域名> 标记的来源域名（统一跳转入口），例如 ?intent_report=is-a.si；
+  // 弹窗点名该域名的滥用监控，而不是访问者所在的浏览器域名
+  function flaggedDomain() {
+    var v = '';
+    try { v = new URLSearchParams(location.search).get('intent_report') || ''; } catch (_) {}
+    v = String(v).trim().toLowerCase().replace(/[.]+$/, '').slice(0, 200);
+    if (!v) return '';
+    // 子域名一律归一为基础域名（最后两段）展示，例如 abuse.bg5.net 与 bg5.net 等同
+    var parts = v.split('.');
+    return parts.length > 2 ? parts.slice(-2).join('.') : v;
+  }
+
+  // 语言选择：手动切换记录在 localStorage，其次跟随浏览器/系统语言，默认英语
+  function detectLang() {
+    var saved = null;
+    try { saved = localStorage.getItem('pfs-abuse-lang'); } catch (_) {}
+    if (saved && I18N[saved]) return saved;
+    var candidates = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || 'en'];
+    for (var i = 0; i < candidates.length; i++) {
+      var tag = String(candidates[i] || '').toLowerCase();
+      if (!tag) continue;
+      if (tag.indexOf('zh') === 0) {
+        return (tag.indexOf('hant') !== -1 || /-(tw|hk|mo)(-|$)/.test(tag)) ? 'zh-TW' : 'zh-CN';
+      }
+      var base = tag.split('-')[0];
+      if (I18N[base]) return base;
+    }
+    return 'en';
+  }
+
+  // 来源域名标记在会话内不变：警告条与 body2 的分场景文案都依赖它。
+  // 标记值已归一为基础域名，文案中只展示基础域名及其子域名空间。
+  var flagged = flaggedDomain();
+  var lang = 'en';
+  function fill(template) {
+    return template
+      .replace('{host}', '<strong>' + esc(flagged) + '</strong>')
+      .replace('{aup}', '<a href="' + AUP_URL + '" target="_blank" rel="noopener">' + I18N[lang].aup + '</a>');
+  }
+  function applyLang() {
+    var d = I18N[lang] || I18N.en;
+    dialog.setAttribute('lang', lang);
+    if (els.flag) els.flag.textContent = d.flag;
+    els.title.textContent = d.title;
+    els.context.innerHTML = fill(d.context);
+    els.body1.innerHTML = fill(d.body1);
+    // 带 intent_report 标记时点名基础域名的子域名空间，否则提示旗下后缀下的域名
+    els.body2.innerHTML = fill(flagged ? d.body2Mirror : d.body2Official);
+    els.online.textContent = d.online;
+    els.email.textContent = d.email;
+    els.dismiss.textContent = d.dismiss;
+    els.footnote.textContent = d.footnote;
+    if (els.close) els.close.setAttribute('aria-label', d.close);
+    els.lang.setAttribute('aria-label', d.langLabel);
+  }
+
+  var lastFocus = null;
+  function open() {
+    // URL 带 ?intent_report= 来源域名标记时显示警告条点名监控对象；否则不显示
+    els.context.hidden = !flagged;
+    if (flagged) dialog.setAttribute('aria-describedby', 'abuse-context');
+    else dialog.removeAttribute('aria-describedby');
+    lastFocus = document.activeElement;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    // 默认聚焦红色主操作按钮（在线举报），引导用户直达主流程
+    if (els.online) els.online.focus();
+  }
+  function close() {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-abuse-report]'), function (b) {
+    b.addEventListener('click', open);
+  });
+  Array.prototype.forEach.call(overlay.querySelectorAll('[data-abuse-close]'), function (b) {
+    b.addEventListener('click', close);
+  });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+  });
+
+  els.lang.value = detectLang();
+  lang = I18N[els.lang.value] ? els.lang.value : 'en';
+  applyLang();
+  els.lang.addEventListener('change', function () {
+    lang = I18N[els.lang.value] ? els.lang.value : 'en';
+    applyLang();
+    try { localStorage.setItem('pfs-abuse-lang', lang); } catch (_) {}
+  });
+
+  // URL 带 ?intent_report= 来源域名标记时自动弹出举报窗口；
+  // 标记是明确的举报意图，每次加载都弹出，不做会话级限流。
+  if (flagged) open();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="{{PAGE_LANG}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{meta.submitTitle}}</title>
+  <meta name="description" content="{{meta.submitDescription}}" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  {{HREFLANG}}
+  <meta property="og:title" content="{{meta.submitTitle}}" />
+  <meta property="og:description" content="{{meta.submitDescription}}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{meta.submitTitle}}" />
+  <meta name="twitter:description" content="{{meta.submitDescription}}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  {{JSONLD}}
+  <script>
+    (function () {
+      var t = localStorage.getItem('afdl-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#guide-main">{{ui.skip}}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{BASE}}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3a14.4 14.4 0 0 1 0 18M12 3a14.4 14.4 0 0 0 0 18"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Awesome&nbsp;Free&nbsp;Domain&nbsp;List</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="{{BASE}}#data">{{ui.navData}}</a>
+        <a href="{{BASE}}#faq">{{ui.navFaq}}</a>
+        <a href="{{GUIDE_URL}}" aria-current="page">{{ui.navGuide}}</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener">{{ui.navGithub}}</a>
+      </nav>
+      {{LANG_NAV}}
+      <a class="gh-widget" href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener" aria-label="{{ui.ghWidgetLabel}}">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.9 6.26 6.6.72-4.9 4.55 1.3 6.47L12 16.9 6.1 20l1.3-6.47L2.5 8.98l6.6-.72z"></path>
+        </svg>
+        <span class="gh-stars" id="gh-stars" title="GitHub stars">–</span>
+        <span class="gh-repo">Travisun<wbr />/awesome-free-domain-list</span>
+      </a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="{{ui.themeToggle}}">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="guide-main">
+    <section class="hero hero-compact">
+      <div class="container">
+        <p class="hero-kicker"><span class="badge badge-orange">{{ui.navGuide}}</span></p>
+        <h1>{{guide.title}}</h1>
+        <p class="hero-sub">{{guide.intro}}</p>
+      </div>
+    </section>
+
+    <section class="container article-section">
+{{GUIDE_SECTIONS_HTML}}
+      <div class="guide-checklist card-panel">
+        <h2>{{guide.checklistTitle}}</h2>
+        <ul class="checklist">
+{{GUIDE_CHECKLIST_HTML}}
+        </ul>
+        <div class="guide-actions">
+          <a class="btn btn-primary" href="https://github.com/Travisun/awesome-free-domain-list/blob/main/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noopener">PR Template ↗</a>
+          <a class="btn" href="https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml" target="_blank" rel="noopener">{{ui.footerSuggest}} ↗</a>
+          <a class="btn" href="{{BASE}}#data">{{ui.browseData}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>{{ui.footerProject}}</h3>
+        <a href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener">{{ui.footerRepo}}</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list/raw/main/data/free-domains.csv" target="_blank" rel="noopener">{{ui.footerCsv}}</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml" target="_blank" rel="noopener">{{ui.footerSuggest}}</a>
+        <a href="/data/free-domains.json">{{ui.footerJson}}</a>
+      </div>
+      <div>
+        <h3>{{ui.footerRef}}</h3>
+        <a href="https://publicsuffix.org/" target="_blank" rel="noopener">{{ui.footerPsl}}</a>
+        <a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener">{{ui.footerCf}}</a>
+      </div>
+      <div>
+        <h3>{{ui.footerAbout}}</h3>
+        <a href="{{BASE}}#faq">{{ui.footerMethod}}</a>
+        <a href="{{GUIDE_URL}}">{{ui.footerGuide}}</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list#disclaimer" target="_blank" rel="noopener">{{ui.footerDisclaimer}}</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>{{ui.footerBottomLeft}}</span>
+      <span><a href="https://awesomefreedomainlist.bg5.net">awesomefreedomainlist.bg5.net</a> · {{ui.footerBottomRight}}</span>
+    </div>
+  </footer>
+
+  <script>window.I18N = {{I18N_JSON}};</script>
+  <script>window.REPO = "Travisun/awesome-free-domain-list";</script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

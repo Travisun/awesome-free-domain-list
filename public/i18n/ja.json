@@ -1,0 +1,157 @@
+{
+  "lang": "ja",
+  "dir": "ltr",
+  "meta": {
+    "title": "Awesome Free Domain List — Public Suffix List の無料ドメイン検証リスト",
+    "description": "Public Suffix List（PSL）に登録されている無料で取得可能なドメイン接尾辞の検証済みディレクトリ。申請条件、更新ポリシー、NS 委譲の可否、Whois / RDAP エンドポイント、利用規約とプライバシーポリシーを一次情報で一つずつ確認。",
+    "submitTitle": "掲載ガイド（運営者向け）— Awesome Free Domain List",
+    "submitDescription": "無料ドメイン運営者が PSL 接尾辞を Awesome Free Domain List に掲載する方法：要件、申請手順、データ品質基準、ステータス表記のルール。"
+  },
+  "ui": {
+    "skip": "データ表へスキップ",
+    "navData": "データ",
+    "navFaq": "よくある質問",
+    "navGuide": "運営者向け",
+    "navGithub": "GitHub",
+    "themeToggle": "ダークモード切替",
+    "ghWidgetLabel": "GitHub でスターを付ける",
+    "kickerBadge": "PSL 検証済み",
+    "kickerText": "全エントリーを一次情報で手動検証",
+    "heroTitle": "無料ドメインを、一件ずつ検証。",
+    "heroSub": "<strong>Public Suffix List（PSL）</strong>に登録された、実際に無料で登録できる接尾辞のキュレーションリスト。申請条件・更新ポリシー・NS 委譲・Whois / RDAP エンドポイント・利用規約とプライバシーを、すべて一次情報で確認済み。",
+    "searchPlaceholder": "接尾辞・提供元・条件を検索…",
+    "browseData": "データを見る",
+    "statSuffixes": "件の接尾辞を検証",
+    "statProviders": "社の提供元",
+    "statNs": "件が NS 委譲対応",
+    "statDate": "最終検証日",
+    "filterAll": "すべて",
+    "filterNs": "NS 委譲可",
+    "filterNp": "非営利・コミュニティ",
+    "filterDns": "ダイナミック DNS",
+    "filterWarn": "問題あり",
+    "thDomain": "ドメイン",
+    "thProvider": "提供元",
+    "thPsl": "PSL",
+    "thNs": "NS 委譲",
+    "thConditions": "条件と更新",
+    "thStatus": "ステータス",
+    "thLinks": "リンク",
+    "thListed": "登録日",
+    "badgePsl": "PSL ✓",
+    "badgeNo": "いいえ",
+    "statusActive": "正常",
+    "linkApply": "申請",
+    "linkWhois": "Whois",
+    "linkRdap": "RDAP",
+    "linkTerms": "規約",
+    "linkPrivacy": "プライバシー",
+    "linkNone": "なし",
+    "loading": "データを読み込み中…",
+    "noMatch": "該当する接尾辞がありません。キーワードを変えてください。",
+    "loadError": "データの読み込みに失敗：",
+    "loadErrorHint": "ビルド成果物 <code>/data/free-domains.json</code> が存在するか確認してください。",
+    "copied": "コピーしました ✓",
+    "copyTip": "クリックでコピー",
+    "resultsSuffix": "件",
+    "dataNote": "データソース：<code>data/free-domains.csv</code>（プレーンテキスト、Excel で直接開けます。リポジトリ唯一のデータソース）。ビルド時に <a href=\"/data/free-domains.json\">JSON</a> へ変換されます。誤りを見つけたら<a href=\"https://github.com/Travisun/awesome-free-domain-list/pulls\" target=\"_blank\" rel=\"noopener\">PR をお送りください</a>。CI が変更を自動検証します。",
+    "faqTitle": "よくある質問",
+    "guideTitle": "運営者向け掲載ガイド",
+    "guideIntro": "無料ドメインサービスを運営していますか？掲載方法をご覧ください。",
+    "guideCta": "運営者向けガイドを見る",
+    "footerProject": "プロジェクト",
+    "footerRepo": "GitHub リポジトリ",
+    "footerCsv": "データダウンロード（CSV）",
+    "footerSuggest": "ドメインの提案",
+    "footerJson": "JSON データ",
+    "footerRef": "リファレンス",
+    "footerPsl": "Public Suffix List",
+    "footerCf": "Cloudflare Pages",
+    "footerAbout": "このサイトについて",
+    "footerMethod": "検証方法",
+    "footerGuide": "運営者向けガイド",
+    "footerDisclaimer": "免責事項",
+    "footerBottomLeft": "© 2026 Awesome Free Domain List",
+    "footerBottomRight": "データは調査・参考用です。各提供元の規約に従ってください。",
+    "loadingRow": "データを読み込み中…"
+  },
+  "faq": [
+    {
+      "q": "Public Suffix List（PSL）とは何ですか？",
+      "a": "PSL は Mozilla が維持するパブリックサフィックスリストです。掲載された接尾辞（eu.org や dpdns.org など）は、ブラウザ・認証局・セキュリティツールから独立した登録可能ドメインとして扱われ、サブドメイン間で Cookie が分離され、通常のドメインと同様に証明書が発行されます。PSL への掲載は、無料接尾辞が私的サブドメンではなく本物のドメインとして扱われていることを示す最も確実な指標です。"
+    },
+    {
+      "q": "「NS 委譲」とは何ですか？なぜ重要ですか？",
+      "a": "サブドメインを自分の権威 DNS サーバー（Cloudflare や自前の BIND など）に向けられることを意味し、DNS を完全に制御できます。機能的には独立ドメインの所有と同じです。NS 委譲非対応のサービスでは、管理画面で A / AAAA / CNAME / TXT レコードを追加できるだけです。"
+    },
+    {
+      "q": "これらのドメインは本当に永久無料ですか？",
+      "a": "リストには現在無料で登録できる接尾辞だけを掲載していますが、細則はさまざまです。永久無料で更新不要なもの（eu.org）もあれば、動的 DNS の多くは遊休ドメインを回収し、一部は停止・終了しています（ステータス列に明記）。利用前に必ず提供元の規約を読んでください。"
+    },
+    {
+      "q": "データはどのように検証・更新されていますか？",
+      "a": "各行を 2 つの一次情報で検証します：公式 PSL ファイル（掲載確認）と提供元の公式サイト・ドキュメント（条件・規約・エンドポイント）。Whois と RDAP は推測ではなく実際にリクエストして確認します。リポジトリ内の CSV が唯一のデータソースで、誰でも PR で修正を提案でき、CI が最新の PSL と突き合わせて全エントリーを再検証します。"
+    },
+    {
+      "q": "PSL 掲載の無料ドメインと user.github.io のようなプラットフォームサブドメインの違いは？",
+      "a": "登録が開放されている PSL 接尾辞では、自分のラベル（you.example.org）を登録し、その DNS レコードを制御できます。さらにサブドメイン全体を自分のネームサーバーに委譲することも可能です。user.github.io のようなプラットフォームサブドメインはそのプラットフォームのホスティングに紐付き、任意のレコードを向けたり移設したりできません。"
+    },
+    {
+      "q": "Cloudflare と組み合わせて使えますか？",
+      "a": "NS 委譲対応サービスなら可能です。ドメインを Cloudflare のゾーンとして追加し、割り当てられた Cloudflare ネームサーバーを提供元に設定します（eu.org、dpdns.org、pp.ua、is-a.dev で一般的な使い方）。レコードホスティングのみのサービスは委譲できませんが、Cloudflare SaaS / CNAME 経由でフロントできる場合もあります。"
+    },
+    {
+      "q": "無料ドメインで HTTPS / SSL 証明書は取得できますか？",
+      "a": "はい。Let's Encrypt などの ACME 認証局は、PSL 掲載の接尾辞にも通常のドメインと同様に証明書を発行します。ワイルドカード証明書には DNS-01 チャレンジが必要で、API 付き DNS プロバイダーへの NS 委譲か、TXT レコード対応が必要です。"
+    },
+    {
+      "q": "無料ドメインでメールは使えますか？",
+      "a": "提供元が MX・SPF・DKIM レコードに対応していれば可能です。ただしレコード対応と接尾辞の評判の両方を確認してください。悪用がひどい無料接尾辞はスパムフィルタに入りやすくなります。DuckDNS のように A / AAAA / TXT のみのサービスではメールは運用できません。"
+    },
+    {
+      "q": "GitHub アカウントを要求するサービスがあるのはなぜですか？",
+      "a": "コミュニティ運営のプロジェクト（is-a.dev、js.org、DigitalPlat）は、GitHub の PR とアカウント確認を無料のアンチアブース対策として使っています。有償のサポートチームなしで、本人性の記録と公開レビュー履歴が得られるためです。us.kg の KYC 期のように、履歴のあるアカウントを追加で要求する場合もあります。"
+    },
+    {
+      "q": "提供元が停止・閉鎖したらどうなりますか？",
+      "a": "実際に起きています。us.kg は .kg レジストリにより新規登録を停止され、deSEC は悪用急増で dedyn.io の登録を停止、co.pl は有料化しました。長い運営実績のあるサービスを選び、DNS を移設可能に保ち（NS 委譲が有効）、ステータス列をチェックしてください。停止・終了エントリーは黙って削除せず明記しています。"
+    },
+    {
+      "q": "無料ドメインを本番環境やビジネスで使えますか？",
+      "a": "多くの規約は商用を制限しています。eu.org は小規模商用サイトを最終手段としてのみ受け入れ、is-a.dev は明確に拒否します。無料ドメインは趣味・ポートフォリオ・ホームラボ・デモに最適です。ビジネス上重要な用途には年数ドルの有料ドメインで提供元リスクを排除しましょう。"
+    },
+    {
+      "q": "Whois や RDAP が「なし」になっているエントリーがあるのはなぜですか？",
+      "a": "共有される第 3 レベルのサブドメインには通常、公開のレジストリデータがありません。親ドメインを照会しても分かるのは提供元だけです。私たちは主要エンドポイントを実際に叩いてから「なし」と記載しており、動かないリンクを転記してはいません。"
+    },
+    {
+      "q": "無料ドメインサービスを運営しています。掲載するには？",
+      "a": "運営者向けガイドを参照してください。まず接尾辞を PSL に登録してもらい、検証済みの情報で PR を送る（または Issue フォームに記入する）と、CI が自動検証します。掲載は無料です。ステータス情報の最新維持だけをお願いしています。"
+    }
+  ],
+  "guide": {
+    "title": "運営者向け — 無料ドメインサービスを掲載するには",
+    "intro": "Awesome Free Domain List は、Public Suffix List の無料登録可能な接尾辞を手動検証したディレクトリです。運営者は無料で掲載を申請できます。このページでは要件と申請手順を説明します。",
+    "s1h": "1. 要件を確認する",
+    "s1p": "接尾辞が<a href=\"https://publicsuffix.org/list/public_suffix_list.dat\" target=\"_blank\" rel=\"noopener\">公式 PSL ファイル</a>（PRIVATE セクション）に既に掲載されている必要があります。まだの場合は、まず Mozilla の <a href=\"https://github.com/publicsuffix/list\" target=\"_blank\" rel=\"noopener\">publicsuffix/list</a> リポジトリに申請してください。PSL は開放された登録・実在するネームサーバー基盤・安定運営を求めており、それはこのディレクトリが求めるものと同じです。加えて、公開された利用規約と実際に動く登録フローが必要です。",
+    "s2h": "2. エントリーを準備する",
+    "s2p": "接尾辞ごとに CSV の 1 行。<a href=\"https://github.com/Travisun/awesome-free-domain-list#columns\" target=\"_blank\" rel=\"noopener\">README</a> に記載の 14 列（接尾辞、提供元名、PSL 掲載、NS 委譲の可否、条件と更新、申請 URL、Whois、RDAP、利用規約、プライバシー、ステータス、カテゴリ、備考、検証日）を使います。すべて英語で記載し、URL 以外の各フィールドは公式ページから検証可能である必要があります。",
+    "s3h": "3. 申請する",
+    "s3p": "<code>data/free-domains.csv</code> に行を追加する PR を出す（<a href=\"https://github.com/Travisun/awesome-free-domain-list/blob/main/.github/PULL_REQUEST_TEMPLATE.md\" target=\"_blank\" rel=\"noopener\">PR テンプレート</a>に貼り付け用テンプレートあり）、または<a href=\"https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml\" target=\"_blank\" rel=\"noopener\">ドメイン提案 Issue フォーム</a>に記入すればメンテナーが入力します。CI が全 PR のスキーマと PSL 掲載を自動検証します。",
+    "s4h": "4. データ品質基準",
+    "s4p": "Whois と RDAP の欄は実態を反映してください。サブドメインに公開 Whois/RDAP がないなら「なし」と記載してください。エンドポイントを実際に確認した上で、架空の URL は拒否されます。条件欄には制限（アカウント枠、KYC 手順）と更新・回収ルールを正直に書いてください。マーケティング文は自サイトへ。この表は事実のリファレンスです。",
+    "s5h": "5. ステータスを最新に保つ",
+    "s5p": "ステータスは <code>Active</code>・<code>Registration paused</code>・<code>Discontinued</code> のいずれかです。登録停止・条件変更・閉鎖の際は Issue を開いてください。正確さはユーザーとこのディレクトリの信頼の両方を守ります。",
+    "s6h": "6. 掲載後",
+    "s6p": "自分のサイトからこのページへのリンクは自由です。データは CC0 で公開されており、JSON エンドポイントから独自ツールにも利用できます。",
+    "checklistTitle": "申請チェックリスト",
+    "checklist": [
+      "接尾辞が公式 PSL ファイルに掲載済み（行のリンクを添付）",
+      "現在、登録が無料かつ開放中（またはステータスを正直に表記）",
+      "条件欄がアカウント要件・承認フロー・枠・更新ポリシーを網羅",
+      "Whois / RDAP 欄が実際の確認結果と一致",
+      "規約とプライバシーの URL が公式ページを指す",
+      "英語で記載し、検証日が YYYY-MM-DD 形式"
+    ]
+  }
+}

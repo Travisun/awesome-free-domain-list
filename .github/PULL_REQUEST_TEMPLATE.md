@@ -1,42 +1,42 @@
-<!-- 直接编辑 data/free-domains.csv（纯文本，可用 Excel 打开），每行一个后缀。CI 会自动校验。 -->
+<!-- Edit data/free-domains.csv directly (plain text, opens in Excel). One row per suffix. CI validates automatically. -->
 
-## 变更类型
+## Change type
 
-- [ ] 新增后缀
-- [ ] 更正现有条目
-- [ ] 标记状态变化（暂停新注册 / 恢复 / 已停止服务）
-- [ ] 其他
+- [ ] Add a suffix
+- [ ] Correct an existing entry
+- [ ] Mark a status change (Registration paused / Active / Discontinued)
+- [ ] Other
 
-## 新增内容
+## New entry
 
-请把下面模板行填好后**追加到 `data/free-domains.csv` 末尾**（列顺序与第 1 行表头一致，含逗号的内容会被自动转义；更正现有条目可跳过本节）：
+Fill in the template row below and **append it to the end of `data/free-domains.csv`** (column order matches the header row; commas inside fields are escaped automatically). Skip this section for corrections.
 
 ```
-example.org,示例提供商,是,是,免费；申请条件与续期政策说明,https://example.org/register,无,无,https://example.org/terms,https://example.org/privacy,正常,社区项目,一句话备注,2026-12-31
+example.org,Example Provider,Yes,Yes,Free; conditions and renewal policy explained,https://example.org/register,None,None,https://example.org/terms,https://example.org/privacy,Active,Community project,one-line note,2026-12-31
 ```
 
-| 列 | 说明 |
+| Column | Meaning |
 | --- | --- |
-| 域名后缀 | PSL 私有分区中收录的后缀 |
-| 提供商名称 | 运营方（以官网页脚 / 条款主体 / PSL 提交注释为准） |
-| 是否在PSL / 是否可以NS授权 | 只填 `是` 或 `否` |
-| 申请条件说明及续期 | 账户要求、审批流程、数量限制、续期/回收政策 |
-| 申请网址 | 官方注册入口 |
-| Whois地址 / RDAP地址 | 实测可用则填 URL；查不到如实填 `无` |
-| 注册协议 / 隐私协议 | 官方链接；无独立页面时注明位置 |
-| 当前状态 | 只能是 `正常` / `暂停新注册` / `已停止服务` |
-| 类别 | `公益组织` / `社区项目` / `动态 DNS` |
-| 登记日期 | 你核验当天的日期，`YYYY-MM-DD` |
+| Domain | Suffix listed in the PSL PRIVATE section |
+| Provider | Operating organization (per site footer / terms / PSL submitter comment) |
+| In PSL / NS Delegation | `Yes` or `No` only |
+| Conditions & Renewal | Account requirements, review flow, quotas, renewal / recycling policy |
+| Apply URL | Official registration entry point |
+| Whois / RDAP | Working channel URL after probing; write `None` if there is none |
+| Terms / Privacy | Official URLs; note the location if there is no separate page |
+| Status | `Active` / `Registration paused` / `Discontinued` |
+| Category | `Nonprofit organization` / `Community project` / `Dynamic DNS` |
+| Listed | The date you verified everything, `YYYY-MM-DD` |
 
-## 核实清单（必须全部勾选，CI 也会自动复查）
+## Verification checklist (CI re-checks these automatically)
 
-- [ ] 该后缀已收录在官方 [PSL 文件](https://publicsuffix.org/list/public_suffix_list.dat)（建议附 grep 证据）
-- [ ] 当前可免费注册（或已如实标注 `暂停新注册` / `已停止服务`），注册入口可访问
-- [ ] 申请条件 / 续期政策取自提供商官网或官方 GitHub，来源见下
-- [ ] Whois / RDAP 已实际请求测试，不可用的渠道如实写 `无`
-- [ ] 注册协议与隐私协议为官方链接
+- [ ] The suffix is listed in the official [PSL file](https://publicsuffix.org/list/public_suffix_list.dat) (grep evidence welcome)
+- [ ] Registration is currently free and open (or the status is honestly marked)
+- [ ] Conditions / renewal policy come from the provider's official site or GitHub (sources below)
+- [ ] Whois / RDAP were actually probed; unreachable channels are marked `None`
+- [ ] Terms and privacy URLs point to official pages
 
-## 来源
+## Sources
 
-- 来源 1：
-- 来源 2：
+- Source 1:
+- Source 2:

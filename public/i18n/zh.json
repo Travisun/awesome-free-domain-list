@@ -1,0 +1,157 @@
+{
+  "lang": "zh",
+  "dir": "ltr",
+  "meta": {
+    "title": "Awesome Free Domain List — 逐项核验的 PSL 免费域名目录",
+    "description": "逐项人工核验的 Public Suffix List（PSL）免费域名目录：申请条件、续期政策、NS 授权支持、Whois / RDAP 端点、注册与隐私协议，全部对照原始来源核实。",
+    "submitTitle": "免费域名服务商收录指引 — Awesome Free Domain List",
+    "submitDescription": "免费域名运营者如何将 PSL 后缀提交收录到 Awesome Free Domain List：收录要求、提交流程、数据质量标准与状态标注规范。"
+  },
+  "ui": {
+    "skip": "跳到数据表",
+    "navData": "数据",
+    "navFaq": "常见问题",
+    "navGuide": "服务商收录",
+    "navGithub": "GitHub",
+    "themeToggle": "切换深色模式",
+    "ghWidgetLabel": "在 GitHub 上 Star 本仓库",
+    "kickerBadge": "PSL 已核验",
+    "kickerText": "全部条目对照原始来源人工核验",
+    "heroTitle": "免费域名，逐项核验，一目了然。",
+    "heroSub": "收录 <strong>Public Suffix List（PSL）</strong>中真正可以注册的免费域名后缀——申请条件、续期政策、NS 授权、Whois / RDAP 端点、注册与隐私协议，全部对照原始来源核实。",
+    "searchPlaceholder": "搜索后缀、提供商或条件，如 eu.org / NS…",
+    "browseData": "浏览数据",
+    "statSuffixes": "个后缀已核验",
+    "statProviders": "家提供商",
+    "statNs": "个支持 NS 授权",
+    "statDate": "最近核验日期",
+    "filterAll": "全部",
+    "filterNs": "可 NS 授权",
+    "filterNp": "公益 / 社区",
+    "filterDns": "动态 DNS",
+    "filterWarn": "状态异常",
+    "thDomain": "域名后缀",
+    "thProvider": "提供商",
+    "thPsl": "PSL",
+    "thNs": "NS 授权",
+    "thConditions": "申请条件与续期",
+    "thStatus": "状态",
+    "thLinks": "相关链接",
+    "thListed": "登记日期",
+    "badgePsl": "PSL ✓",
+    "badgeNo": "否",
+    "statusActive": "正常",
+    "linkApply": "申请",
+    "linkWhois": "Whois",
+    "linkRdap": "RDAP",
+    "linkTerms": "协议",
+    "linkPrivacy": "隐私",
+    "linkNone": "无",
+    "loading": "正在加载数据…",
+    "noMatch": "没有匹配的后缀，换个关键词试试。",
+    "loadError": "数据加载失败：",
+    "loadErrorHint": "请确认构建产物 <code>/data/free-domains.json</code> 存在。",
+    "copied": "已复制 ✓",
+    "copyTip": "点击复制",
+    "resultsSuffix": "个结果",
+    "dataNote": "数据源：<code>data/free-domains.csv</code>（纯文本、可直接用 Excel 打开；GitHub 仓库唯一数据源），构建时自动转换为 <a href=\"/data/free-domains.json\">JSON</a> 供本站调用。发现信息有误？<a href=\"https://github.com/Travisun/awesome-free-domain-list/pulls\" target=\"_blank\" rel=\"noopener\">欢迎提 PR</a>，CI 会自动校验每次修改。",
+    "faqTitle": "常见问题",
+    "guideTitle": "服务商收录指引",
+    "guideIntro": "你运营免费域名服务？看看如何提交收录。",
+    "guideCta": "查看服务商收录指引",
+    "footerProject": "项目",
+    "footerRepo": "GitHub 仓库",
+    "footerCsv": "下载数据（CSV）",
+    "footerSuggest": "提交域名建议",
+    "footerJson": "JSON 数据",
+    "footerRef": "参考",
+    "footerPsl": "Public Suffix List",
+    "footerCf": "Cloudflare Pages",
+    "footerAbout": "关于",
+    "footerMethod": "数据核验方法",
+    "footerGuide": "服务商收录指引",
+    "footerDisclaimer": "免责声明",
+    "footerBottomLeft": "© 2026 Awesome Free Domain List",
+    "footerBottomRight": "数据仅供研究参考，请遵守各提供商条款。",
+    "loadingRow": "正在加载数据…"
+  },
+  "faq": [
+    {
+      "q": "什么是 Public Suffix List（PSL）？",
+      "a": "PSL 是 Mozilla 维护的公共后缀列表。列在其中的后缀（如 eu.org、dpdns.org）会被浏览器、证书签发机构和安全工具视为独立注册域：子域名之间 Cookie 相互隔离，证书签发与普通域名无异。后缀是否被 PSL 收录，是判断一个免费后缀是否被当作真正域名对待的最强信号。"
+    },
+    {
+      "q": "「NS 授权」是什么意思，为什么重要？",
+      "a": "指你可以把子域名委托给自己的权威 nameserver（如 Cloudflare 或自建 BIND），获得完整 DNS 控制权——功能上等同于拥有独立域名。不支持 NS 授权的服务只能在提供商面板里添加 A / AAAA / CNAME / TXT 记录。"
+    },
+    {
+      "q": "这些域名真的永久免费吗？",
+      "a": "本表只收录当前可免费申请的后缀，但细则各不相同：有的永久免费且无需续期（如 eu.org），多数动态 DNS 服务会回收长期闲置的域名，少数已暂停或停止服务——会在「状态」列明确标注。依赖免费域名前请务必阅读提供商条款。"
+    },
+    {
+      "q": "数据如何核验与更新？",
+      "a": "每条记录对照两类原始来源核验：官方 PSL 文件（收录确认）与提供商官网 / 官方文档（条件、协议、入口），Whois 和 RDAP 端点均实际请求测试而非猜测。仓库中的 CSV 是唯一数据源，任何人都可以通过 PR 更正，CI 会对每个条目对照最新官方 PSL 自动复核。"
+    },
+    {
+      "q": "PSL 免费域名和 user.github.io 这类平台子域名有什么区别？",
+      "a": "开放注册的 PSL 后缀让你注册自己的标签（you.example.org）并控制其 DNS 记录，甚至把整个子域名委托给自己的 nameserver。而 user.github.io 这类平台子域名绑定在特定平台的托管服务上，无法指向任意记录，也无法迁移。"
+    },
+    {
+      "q": "这些域名能配合 Cloudflare 使用吗？",
+      "a": "支持 NS 授权的服务可以：把域名作为 zone 添加到 Cloudflare，再到提供商处填入 Cloudflare 分配的 NS 即可（eu.org、dpdns.org、pp.ua、is-a.dev 都是常见用法）。仅支持记录托管的服务无法委托，但部分可通过 Cloudflare SaaS / CNAME 接入方式前端加速。"
+    },
+    {
+      "q": "免费域名能申请 HTTPS / SSL 证书吗？",
+      "a": "可以。Let's Encrypt 等 ACME 机构对 PSL 收录的后缀与普通域名一视同仁地签发证书。通配符证书需要 DNS-01 验证，这要求 NS 委托到带 API 的 DNS 服务商，或提供商本身支持添加 TXT 记录。"
+    },
+    {
+      "q": "免费域名能用来收发邮件吗？",
+      "a": "提供商支持 MX、SPF、DKIM 记录的服务可以——但要同时考虑记录支持和后缀的信誉度，部分免费后缀滥用严重、邮件容易进垃圾箱。记录受限的动态 DNS 服务（如 DuckDNS 仅支持 A / AAAA / TXT）无法承载邮件。"
+    },
+    {
+      "q": "为什么有些服务要求 GitHub 账号？",
+      "a": "社区项目（is-a.dev、js.org、DigitalPlat）用 GitHub PR 和账号检查作为零成本的反滥用机制：既留下身份轨迹，又有公开的审核记录，无需付费团队。部分服务（如 us.kg 的 KYC 阶段）还会要求有一定历史的账号。"
+    },
+    {
+      "q": "提供商停运或被暂停怎么办？",
+      "a": "确实发生过：us.kg 因滥用被 .kg 注册局暂停新注册，deSEC 因滥用激增暂停 dedyn.io 注册，co.pl 转为收费。建议选择运营历史长的服务、保持 DNS 可迁移（NS 授权有帮助），并留意「状态」列——我们标注暂停和停运条目，而不是悄悄删除。"
+    },
+    {
+      "q": "免费域名能用于生产环境或商业用途吗？",
+      "a": "许多条款限制商业用途——eu.org 仅把小型商业站点作为最后手段接受，is-a.dev 直接拒绝商业站点。免费域名适合兴趣项目、个人主页、家庭实验室和演示；对业务关键场景，付费域名每年只要几美元，能消除提供商风险。"
+    },
+    {
+      "q": "为什么有些条目 Whois / RDAP 显示「无」？",
+      "a": "共享的三级子域名通常没有公开的注册数据——查询父域名只能看到提供商而非使用者。我们是在实际探测常见端点之后才标「无」的，而不是照抄已经失效的链接。"
+    },
+    {
+      "q": "我运营免费域名服务，如何被收录？",
+      "a": "参见「服务商收录指引」：先把后缀送入 PSL，再提交带核实信息的 PR（或填写 Issue 表单），CI 会自动校验。收录免费，我们只要求你保持状态信息及时更新。"
+    }
+  ],
+  "guide": {
+    "title": "服务商收录指引 — 让你的免费域名服务被收录",
+    "intro": "Awesome Free Domain List 是一份逐项人工核验的 PSL 免费可注册后缀目录。运营者可以免费申请收录——本页说明我们要求的条件与提交流程。",
+    "s1h": "1. 确认满足收录条件",
+    "s1p": "你的后缀必须已列于<a href=\"https://publicsuffix.org/list/public_suffix_list.dat\" target=\"_blank\" rel=\"noopener\">官方 PSL 文件</a>（PRIVATE 分区）。尚未收录的，请先向 Mozilla 的 <a href=\"https://github.com/publicsuffix/list\" target=\"_blank\" rel=\"noopener\">publicsuffix/list</a> 仓库提交——PSL 要求开放注册、真实的 nameserver 基础设施和稳定运营，这也正是本目录所看重的。此外需要公开的服务条款和实际可用的注册流程。",
+    "s2h": "2. 准备条目",
+    "s2p": "每个后缀一行 CSV，使用 <a href=\"https://github.com/Travisun/awesome-free-domain-list#columns\" target=\"_blank\" rel=\"noopener\">README</a> 中说明的 14 列：域名后缀、提供商名称、PSL 收录、NS 授权支持、条件与续期、申请网址、Whois 地址、RDAP 地址、注册协议、隐私协议、当前状态、类别、备注、信息核验日期。所有内容须为英文，且每个非 URL 字段都必须能从你的官方页面核实。",
+    "s3h": "3. 提交",
+    "s3p": "提交 PR 将你的行追加到 <code>data/free-domains.csv</code>（<a href=\"https://github.com/Travisun/awesome-free-domain-list/blob/main/.github/PULL_REQUEST_TEMPLATE.md\" target=\"_blank\" rel=\"noopener\">PR 模板</a>中提供了可直接粘贴的行模板），或填写<a href=\"https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml\" target=\"_blank\" rel=\"noopener\">域名建议 Issue 表单</a>由维护者录入。CI 会对每个 PR 自动校验字段格式并复核 PSL 收录状态。",
+    "s4h": "4. 数据质量标准",
+    "s4p": "Whois 和 RDAP 字段必须反映真实情况：如果你的子域名没有公开 Whois/RDAP 渠道，就写 None——我们实际探测端点后会拒绝编造的 URL。条件栏必须如实写明限制（账号配额、KYC 步骤）和续期/回收规则。营销文案可以放在你自己的网站；这张表是事实性参考。",
+    "s5h": "5. 保持状态更新",
+    "s5p": "状态取值为 <code>Active</code>（正常）、<code>Registration paused</code>（暂停新注册）或 <code>Discontinued</code>（已停止服务）。暂停注册、变更条件或停止服务时，请开 Issue 告知，我们会更新条目——保持准确既保护你的用户，也维护本目录的公信力。",
+    "s6h": "6. 收录之后",
+    "s6p": "欢迎在你的网站上链接本页。数据以 CC0 发布，也可以通过 JSON 端点为你自己的工具所用。",
+    "checklistTitle": "提交清单",
+    "checklist": [
+      "后缀已在官方 PSL 文件中（附所在行链接）",
+      "当前注册免费且开放（或已如实标注状态）",
+      "条件栏覆盖账号要求、审批流程、配额与续期政策",
+      "Whois / RDAP 字段反映实际探测结果",
+      "注册协议与隐私协议链接指向官方页面",
+      "条目为英文，核验日期格式为 YYYY-MM-DD"
+    ]
+  }
+}

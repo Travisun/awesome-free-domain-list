@@ -1,0 +1,157 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Awesome Free Domain List — Verified Free Domains in the Public Suffix List",
+    "description": "A hand-verified directory of free, registrable domain suffixes in the Public Suffix List (PSL): application requirements, renewal policy, NS delegation support, Whois/RDAP endpoints, terms and privacy — checked entry by entry.",
+    "submitTitle": "List Your Free Domain Service — Awesome Free Domain List",
+    "submitDescription": "How free domain operators can get their PSL suffix listed on Awesome Free Domain List: requirements, submission steps, data quality standards and status marking."
+  },
+  "ui": {
+    "skip": "Skip to data table",
+    "navData": "Data",
+    "navFaq": "FAQ",
+    "navGuide": "For Providers",
+    "navGithub": "GitHub",
+    "themeToggle": "Toggle dark mode",
+    "ghWidgetLabel": "Star the repo on GitHub",
+    "kickerBadge": "PSL Verified",
+    "kickerText": "every entry hand-verified against primary sources",
+    "heroTitle": "Free domains, verified entry by entry.",
+    "heroSub": "A curated directory of <strong>Public Suffix List (PSL)</strong> suffixes you can actually register for free — application requirements, renewal policy, NS delegation, Whois / RDAP endpoints, terms and privacy, all checked against primary sources.",
+    "searchPlaceholder": "Search suffix, provider or conditions…",
+    "browseData": "Browse data",
+    "statSuffixes": "suffixes verified",
+    "statProviders": "providers",
+    "statNs": "with NS delegation",
+    "statDate": "last verified",
+    "filterAll": "All",
+    "filterNs": "NS Delegation",
+    "filterNp": "Nonprofit & Community",
+    "filterDns": "Dynamic DNS",
+    "filterWarn": "Issues",
+    "thDomain": "Domain",
+    "thProvider": "Provider",
+    "thPsl": "PSL",
+    "thNs": "NS Delegation",
+    "thConditions": "Conditions & Renewal",
+    "thStatus": "Status",
+    "thLinks": "Links",
+    "thListed": "Listed",
+    "badgePsl": "PSL ✓",
+    "badgeNo": "No",
+    "statusActive": "Active",
+    "linkApply": "Apply",
+    "linkWhois": "Whois",
+    "linkRdap": "RDAP",
+    "linkTerms": "Terms",
+    "linkPrivacy": "Privacy",
+    "linkNone": "None",
+    "loading": "Loading data…",
+    "noMatch": "No matching suffixes. Try another keyword.",
+    "loadError": "Data failed to load:",
+    "loadErrorHint": "Make sure the build output <code>/data/free-domains.json</code> exists.",
+    "copied": "Copied ✓",
+    "copyTip": "Click to copy",
+    "resultsSuffix": "results",
+    "dataNote": "Data source: <code>data/free-domains.csv</code> (plain text, opens directly in Excel; the single source of truth in the GitHub repo), converted to <a href=\"/data/free-domains.json\">JSON</a> at build time. Spotted something wrong? <a href=\"https://github.com/Travisun/awesome-free-domain-list/pulls\" target=\"_blank\" rel=\"noopener\">Send a PR</a> — CI validates every change.",
+    "faqTitle": "FAQ",
+    "guideTitle": "For Providers",
+    "guideIntro": "Operate a free domain service? See how to get it listed.",
+    "guideCta": "Read the provider guide",
+    "footerProject": "Project",
+    "footerRepo": "GitHub repo",
+    "footerCsv": "Download data (CSV)",
+    "footerSuggest": "Suggest a domain",
+    "footerJson": "JSON data",
+    "footerRef": "References",
+    "footerPsl": "Public Suffix List",
+    "footerCf": "Cloudflare Pages",
+    "footerAbout": "About",
+    "footerMethod": "Verification method",
+    "footerGuide": "Provider guide",
+    "footerDisclaimer": "Disclaimer",
+    "footerBottomLeft": "© 2026 Awesome Free Domain List",
+    "footerBottomRight": "Data for research and reference only — always follow each provider's terms.",
+    "loadingRow": "Loading data…"
+  },
+  "faq": [
+    {
+      "q": "What is the Public Suffix List (PSL)?",
+      "a": "The PSL is a list of public suffixes maintained by Mozilla. Suffixes on the list (such as eu.org or dpdns.org) are treated by browsers, certificate authorities and security tooling as independent registrable domains: cookies are isolated between subdomains and certificates are issued just like for regular domains. Inclusion in the PSL is the strongest signal that a free suffix behaves like a real domain instead of a private subdomain."
+    },
+    {
+      "q": "What does \"NS delegation\" mean, and why does it matter?",
+      "a": "It means you can point the subdomain at your own authoritative nameservers (for example Cloudflare or a self-hosted BIND), which gives you full DNS control — functionally the same as owning an independent domain. Services without NS delegation only let you add A / AAAA / CNAME / TXT records in their panel."
+    },
+    {
+      "q": "Are these domains really free forever?",
+      "a": "The list only includes suffixes that can currently be registered for free, but the fine print varies: some are permanently free with no renewal step (eu.org), most dynamic DNS services recycle domains that sit idle, and a few have been paused or discontinued — those are clearly marked in the Status column. Always read the provider's terms before relying on a free domain."
+    },
+    {
+      "q": "How is the data verified and updated?",
+      "a": "Each row is checked against two primary sources: the official PSL file (membership) and the provider's official site or documentation (conditions, terms, endpoints); Whois and RDAP endpoints are actually probed rather than guessed. The CSV in the repo is the single source of truth, anyone can submit corrections via pull request, and CI re-validates every entry against the live PSL file."
+    },
+    {
+      "q": "How is a PSL-listed free domain different from a platform subdomain like user.github.io?",
+      "a": "With a PSL suffix that is open for registration you register your own label (you.example.org) and control its DNS records — or even delegate the whole subdomain to your own nameservers. Platform subdomains like user.github.io are bound to that platform's hosting; you cannot point arbitrary records at them or move them elsewhere."
+    },
+    {
+      "q": "Can I use these domains with Cloudflare?",
+      "a": "Yes, for services that support NS delegation: add the domain as a zone in Cloudflare and set the assigned Cloudflare nameservers at the provider (this is how eu.org, dpdns.org, pp.ua and is-a.dev are commonly used). Record-hosting-only services cannot be delegated, though some can still be fronted through Cloudflare SaaS/CNAME setups."
+    },
+    {
+      "q": "Can I get HTTPS / SSL certificates for a free domain?",
+      "a": "Yes. Let's Encrypt and other ACME authorities issue certificates for PSL-listed suffixes just like for regular domains. Wildcard certificates require a DNS-01 challenge, which needs either NS delegation to a DNS provider with an API or a provider that supports TXT records."
+    },
+    {
+      "q": "Can I use a free domain for email?",
+      "a": "Where the provider supports MX, SPF and DKIM records, yes — but check both the record support and the suffix's reputation, since some free suffixes are heavily abused and land in spam filters. Record-limited dynamic DNS services (for example DuckDNS, which only supports A / AAAA / TXT) cannot host mail."
+    },
+    {
+      "q": "Why do some services require a GitHub account?",
+      "a": "Community-run projects (is-a.dev, js.org, DigitalPlat) use GitHub pull requests and account checks as a free anti-abuse mechanism: it gives them an identity trail and public review history without a paid support team. Some, such as us.kg during its KYC phase, additionally require an established account."
+    },
+    {
+      "q": "What happens if a provider shuts down or gets suspended?",
+      "a": "It happens: us.kg registration was paused by the .kg registry over abuse, deSEC paused dedyn.io registrations after an abuse spike, and co.pl went paid. Prefer services with a long track record, keep your DNS portable (NS delegation helps), and watch the Status column — we mark paused and discontinued entries instead of silently removing them."
+    },
+    {
+      "q": "Can I use a free domain in production or for a business?",
+      "a": "Many terms restrict commercial use — eu.org accepts small commercial sites only as a last resort and is-a.dev rejects them outright. Free domains are great for hobbies, portfolios, homelabs and demos; for anything business-critical a paid domain costs only a few dollars a year and removes the provider risk."
+    },
+    {
+      "q": "Why do some entries say \"None\" for Whois or RDAP?",
+      "a": "Shared third-level subdomains usually carry no public registry data — querying the parent domain only reveals the provider, not you. We mark None after actually probing the well-known endpoints instead of copying links that no longer work."
+    },
+    {
+      "q": "I run a free domain service. How do I get listed?",
+      "a": "See the provider guide: get your suffix accepted into the PSL first, then submit a pull request with the verified details (or fill in the issue form) and CI will validate the entry. Listing is free; we only ask that you keep your status information up to date."
+    }
+  ],
+  "guide": {
+    "title": "For Providers — Get Your Free Domain Service Listed",
+    "intro": "Awesome Free Domain List is a hand-verified directory of free, registrable suffixes in the Public Suffix List. Operators can request a listing free of charge — this page explains exactly what we require and how to submit.",
+    "s1h": "1. Check the requirements",
+    "s1p": "Your suffix must already be listed in the <a href=\"https://publicsuffix.org/list/public_suffix_list.dat\" target=\"_blank\" rel=\"noopener\">official PSL file</a> (PRIVATE section). If it is not yet listed, submit it to Mozilla's <a href=\"https://github.com/publicsuffix/list\" target=\"_blank\" rel=\"noopener\">publicsuffix/list</a> repository first — the PSL expects open registration, a real nameserver infrastructure and stable operation, which are the same qualities this directory looks for. We also require published terms of service and a registration flow that actually works.",
+    "s2h": "2. Prepare the entry",
+    "s2p": "One CSV row per suffix, using the 14 columns documented in the <a href=\"https://github.com/Travisun/awesome-free-domain-list#columns\" target=\"_blank\" rel=\"noopener\">README</a>: domain suffix, provider name, PSL membership, NS delegation support, conditions & renewal, apply URL, Whois URL, RDAP URL, terms URL, privacy URL, status, category, notes, and the date you verified the information. Everything must be in English and every non-URL field must be verifiable from your official pages.",
+    "s3h": "3. Submit",
+    "s3p": "Open a pull request that appends your row to <code>data/free-domains.csv</code> (a copy-paste row template is provided in the <a href=\"https://github.com/Travisun/awesome-free-domain-list/blob/main/.github/PULL_REQUEST_TEMPLATE.md\" target=\"_blank\" rel=\"noopener\">PR template</a>), or fill in the <a href=\"https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml\" target=\"_blank\" rel=\"noopener\">domain suggestion issue form</a> and a maintainer will enter it. CI automatically checks the schema and re-verifies PSL membership on every PR.",
+    "s4h": "4. Data quality standards",
+    "s4p": "Whois and RDAP fields must reflect reality: if your subdomains have no public Whois/RDAP channel, write None — after we probe the endpoints we will reject invented URLs. Conditions must mention limits (per-account quotas, KYC steps) and renewal/recycling rules honestly. Marketing copy is fine for your own site; this table is a factual reference.",
+    "s5h": "5. Keep your status current",
+    "s5p": "Status values are <code>Active</code>, <code>Registration paused</code> or <code>Discontinued</code>. If you pause registrations, change conditions or shut down, open an issue and we will update the row — keeping it accurate protects both your users and this directory's credibility.",
+    "s6h": "6. After listing",
+    "s6p": "You are welcome to link back to this page from your site. The data is CC0, so it can also power your own tooling via the JSON endpoint.",
+    "checklistTitle": "Submission checklist",
+    "checklist": [
+      "Suffix is in the official PSL file (link the line)",
+      "Registration is currently free and open (or status is honestly marked)",
+      "Conditions cover account requirements, approval flow, quota and renewal policy",
+      "Whois / RDAP fields reflect actual probing results",
+      "Terms and privacy URLs point to official pages",
+      "Entry is written in English with the verification date in YYYY-MM-DD"
+    ]
+  }
+}
