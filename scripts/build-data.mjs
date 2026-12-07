@@ -256,19 +256,21 @@ const JS_I18N_KEYS = ['badgeNo', 'badgePsl', 'statusActive', 'linkApply', 'linkW
 
 function langNav(currentCode, page) {
   const links = LANGS.map((l) => {
-    const href = page === 'index.html' ? (l.code === 'en' ? '/' : `${l.base}/`) : `${l.base}/${GUIDE_PATH}`;
+    const href = page === 'index.html' ? (l.code === 'en' ? '/' : `${l.base}/`) : `${l.base}/submit`;
     const cls = l.code === currentCode ? ' class="is-active" aria-current="page"' : '';
     return `<a href="${href}"${cls} hreflang="${l.code}" title="${LANG_NAMES[l.code]}">${l.label}</a>`;
   });
   return `<nav class="lang-nav" aria-label="Language">${links.join('')}</nav>`;
 }
 
+const publicUrl = (base, page) =>
+  page === 'index.html' ? (base === '' ? `${SITE}/` : `${SITE}${base}/`) : `${SITE}${base}/submit`;
+
 function hreflangTags(page) {
-  const alternates = LANGS.map((l) => {
-    const url = pageUrl(l.base, page === 'index.html' ? '' : GUIDE_PATH);
-    return `  <link rel="alternate" hreflang="${l.code}" href="${url}" />`;
-  });
-  alternates.push(`  <link rel="alternate" hreflang="x-default" href="${pageUrl('', page === 'index.html' ? '' : GUIDE_PATH)}" />`);
+  const alternates = LANGS.map(
+    (l) => `  <link rel="alternate" hreflang="${l.code}" href="${publicUrl(l.base, page)}" />`,
+  );
+  alternates.push(`  <link rel="alternate" hreflang="x-default" href="${publicUrl('', page)}" />`);
   return alternates.join('\n');
 }
 
@@ -374,24 +376,24 @@ function renderPages(data) {
     const pages = {
       'index.html': {
         file: lang.code === 'en' ? 'index.html' : path.join(lang.code, 'index.html'),
-        url: pageUrl(lang.base, ''),
-        canonical: lang.code === 'en' ? `${SITE}/` : pageUrl(lang.base, ''),
+        url: publicUrl(lang.base, 'index.html'),
+        canonical: publicUrl(lang.base, 'index.html'),
         base: lang.code === 'en' ? '' : lang.base,
-        guideUrl: lang.code === 'en' ? `/${GUIDE_PATH}` : `${lang.base}/${GUIDE_PATH}`,
-        jsonld: jsonLdIndex(langObj, pageUrl(lang.base, ''), data),
+        guideUrl: lang.code === 'en' ? '/submit' : `${lang.base}/submit`,
+        jsonld: jsonLdIndex(langObj, publicUrl(lang.base, 'index.html'), data),
         extra: {
           TABLE_ROWS: data.domains.map((d) => renderRow(d, langObj.ui)).join('\n'),
           FAQ_HTML: faqHtml(langObj),
-          JSONLD: jsonLdIndex(langObj, pageUrl(lang.base, ''), data),
+          JSONLD: jsonLdIndex(langObj, publicUrl(lang.base, 'index.html'), data),
         },
       },
       [GUIDE_PATH]: {
         file: lang.code === 'en' ? GUIDE_PATH : path.join(lang.code, GUIDE_PATH),
-        url: pageUrl(lang.base, GUIDE_PATH),
-        canonical: pageUrl(lang.base, GUIDE_PATH),
+        url: publicUrl(lang.base, GUIDE_PATH),
+        canonical: publicUrl(lang.base, GUIDE_PATH),
         base: lang.code === 'en' ? '' : lang.base,
-        guideUrl: lang.code === 'en' ? `/${GUIDE_PATH}` : `${lang.base}/${GUIDE_PATH}`,
-        jsonld: jsonLdGuide(langObj, pageUrl(lang.base, GUIDE_PATH)),
+        guideUrl: lang.code === 'en' ? '/submit' : `${lang.base}/submit`,
+        jsonld: jsonLdGuide(langObj, publicUrl(lang.base, GUIDE_PATH)),
         extra: {
           GUIDE_SECTIONS_HTML: guideSections(langObj.guide)
             .map((s) => `      <div class="guide-section">\n        <h2>${escHtml(s.h)}</h2>\n        <p>${s.p}</p>\n      </div>`)
@@ -468,9 +470,9 @@ Sitemap: ${SITE}/sitemap.xml
   const alt = (page) =>
     LANGS.map(
       (l) =>
-        `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${pageUrl(l.base, page)}" />`,
+        `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${publicUrl(l.base, page)}" />`,
     ).join('\n') +
-    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('', page)}" />`;
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${publicUrl('', page)}" />`;
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
