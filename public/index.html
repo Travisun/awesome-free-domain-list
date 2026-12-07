@@ -117,8 +117,9 @@
         </table>
       </div>
       <p class="muted data-note">
-        数据源：<code>data/free-domains.xlsx</code>（GitHub 仓库内），构建时自动转换为
-        <a href="/data/free-domains.json">JSON</a> 供本站调用。完整字段（含 Whois / RDAP / 注册协议 / 隐私协议原始链接）以 Excel 为准。
+        数据源：<code>data/free-domains.csv</code>（纯文本、无样式，可直接用 Excel 打开；GitHub 仓库内），构建时自动转换为
+        <a href="/data/free-domains.json">JSON</a> 供本站调用。完整字段（含 Whois / RDAP / 注册协议 / 隐私协议原始链接）以 CSV 为准，
+        欢迎 <a href="https://github.com/Travisun/awesome-free-domain-list/pulls" target="_blank" rel="noopener">提 PR 补充 / 勘误</a>。
       </p>
     </section>
 
@@ -138,7 +139,7 @@
       </details>
       <details>
         <summary>数据如何核验与更新？</summary>
-        <p>每条记录都对照两类原始来源核验：① PSL 官方文件（publicsuffix.org）确认收录；② 提供商官网 / 官方文档确认申请条件、协议与入口，Whois / RDAP 端点均经实际请求测试。仓库中的 Excel 是唯一数据源，修改并推送后站点自动重新构建。</p>
+        <p>每条记录都对照两类原始来源核验：① PSL 官方文件（publicsuffix.org）确认收录；② 提供商官网 / 官方文档确认申请条件、协议与入口，Whois / RDAP 端点均经实际请求测试。仓库中的 CSV 是唯一数据源（纯文本、无样式，可直接用 Excel 打开），任何人都可以通过 PR 编辑，CI 会自动校验字段格式与 PSL 收录状态，合并后站点自动重新构建。</p>
       </details>
     </section>
   </main>
@@ -148,7 +149,8 @@
       <div>
         <h3>项目</h3>
         <a href="https://github.com/Travisun/awesome-free-domain-list" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://github.com/Travisun/awesome-free-domain-list/raw/main/data/free-domains.xlsx" target="_blank" rel="noopener">下载 Excel 数据</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list/raw/main/data/free-domains.csv" target="_blank" rel="noopener">下载数据（CSV）</a>
+        <a href="https://github.com/Travisun/awesome-free-domain-list/issues/new?template=submit-domain.yml" target="_blank" rel="noopener">提交域名建议</a>
         <a href="/data/free-domains.json">JSON 数据</a>
       </div>
       <div>

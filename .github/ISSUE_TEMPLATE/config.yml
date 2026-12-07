@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 数据勘误 / 问题讨论
+    about: 对现有条目有疑问或发现信息过时，请优先提 PR 更正 data/free-domains.csv
+    url: https://github.com/Travisun/awesome-free-domain-list/pulls

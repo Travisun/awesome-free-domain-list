@@ -1,5 +1,5 @@
 /* Awesome Free Domain List — 前端渲染
- * 数据来自构建产物 /data/free-domains.json（源：data/free-domains.xlsx）。 */
+ * 数据来自构建产物 /data/free-domains.json（源：data/free-domains.csv）。 */
 (function () {
   'use strict';
 
